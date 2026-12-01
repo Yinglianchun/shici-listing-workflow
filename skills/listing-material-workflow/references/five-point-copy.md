@@ -18,8 +18,19 @@
 1. 单副时尚款：款式 → 镜片与防护 → 材质与舒适 → 尺寸与适配 → 包装与送礼。
 2. 偏光或户外款：结构与舒适或款式 → 镜片与防护 → 使用场景 → 尺寸与适配 → 包装。
 3. 混合功能2-pack：镜片差异与UV防护 → 材质、舒适与耐用 → 分款使用场景 → 尺寸与适配 → 包装、送礼与护理。
+4. 多副装偏光功能款：品质与镜片 → 尺寸与脸型 → 舒适性 → 使用场景 → 礼盒内容与送礼。
 
-尺寸通常放第4点，包装通常放第5点；前3点随购买决策和产品差异调整。用户指定顺序时按其要求执行。
+尺寸常见于第4点，包装通常放第5点；多副装偏光功能款也可将尺寸提前至第2点，把舒适性和场景分别展开。前4点随购买决策和产品差异调整，用户指定顺序时按其要求执行。
+
+### 多副装偏光功能款写法
+
+1. **品质与镜片**：先写镜片和整体品质。按本品依据说明镜片材质、偏光、UV400、CAT.3、抗刮或相关结构；没有确认的材料、等级或功能不补写。
+2. **尺寸与脸型**：写镜片宽高、镜框总宽、鼻梁宽或鼻托间距、镜腿长度，再写有依据的face size或face shapes。不能只凭一个尺寸推出适配结论。
+3. **舒适性**：用轻量、整体架型的人体工学设计、鼻托、镜腿和铰链等已确认特征解释佩戴舒适。依据充分时可写适合all-day wear或extended wear，不能只写comfortable而没有理由。
+4. **使用场景**：可覆盖beach vacation、walking、hiking、commuting、daytime driving、fishing和golf。若强调强烈阳光、刺眼反光或驾驶/钓鱼减眩光，必须有对应偏光镜片及CAT.3等本品依据，并写清适用子体。
+5. **礼盒内容与送礼**：逐项写清太阳镜、礼盒、收纳袋、镜布和偏光测试卡的数量，再写收纳护理与送礼场合。pack数量必须与本品实物一致。
+
+已确认3-pack时，第5点可参考：`GIFT-READY 3-PACK WITH POLARIZATION TEST CARD - Includes three pairs of sunglasses, one VIVIENFANG gift box, three soft eyewear pouches, three cleaning cloths, and one polarization test card. Each pair has its own pouch and cloth for easy storage and care. A practical gift for family and friends on birthdays, Valentine’s Day, graduations, and more.`
 
 ## SOJOS五点结构参考
 
