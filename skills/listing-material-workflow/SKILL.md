@@ -223,9 +223,9 @@ A+备用问句可比较多个有本品依据的问题类型，挑最适合前台
 
 ## 广告、否定与描述分别处理
 
-**通用词组否定的写法**：词组否定只填写排除词本身，不追加glasses、sunglasses等商品名，不因原词组中的位置不同重复列词。例如sports glasses与sports sunglasses统一为sports，kids glasses、kids sunglasses与sunglasses for kids统一为kids；kid与childrens保留各自写法。mirrored glasses改为mirrored。本轮固定清单为sports、kids、kid、childrens、prescription、progressive、reader、reading、bifocal、nearsighted、distance、magnification、foldable、running、mirrored、blue light，均按词组匹配列入模板，状态为“用户已确认”；同一排除词和匹配方式只留一次。这里的“前缀关键词”指排除词本身，不要求它出现在搜索词开头。词组否定表的填写口径不替代03对完整原词句的事实与用途判断。
+**通用词组否定的写法**：词组否定只填写排除词本身，不追加glasses、sunglasses等商品名，不因原词组中的位置不同重复列词。例如sports glasses与sports sunglasses统一为sports，kids glasses、kids sunglasses与sunglasses for kids统一为kids；kid与childrens保留各自写法。mirrored glasses改为mirrored。本轮固定清单为sports、kids、kid、childrens、prescription、progressive、reader、reading、bifocal、nearsighted、distance、magnification、foldable、running、mirrored、blue light、rhinestone、folding、manification，均按词组匹配列入模板，状态为“用户已确认”；同一排除词和匹配方式只留一次。这里的“前缀关键词”指排除词本身，不要求它出现在搜索词开头。词组否定表的填写口径不替代03对完整原词句的事实与用途判断。
 
-**用户固定排除词组**：遇到含独立单词`running`、`mirrored`或完整短语`blue light`的关键词或问句，03直接剔除，保留原文与“用户指定排除”的原因；06将`running`、`mirrored`、`blue light`直接加入“词组否定”Sheet，匹配方式为词组匹配，状态为“用户已确认”，相同词组及匹配方式只保留一次。此项按用户固定取舍执行，不再逐条询问；`running`、`mirrored`按整词识别，`blue light`按完整短语识别。
+**用户固定排除词组**：遇到含独立单词`running`、`mirrored`、`rhinestone`、`folding`、`manification`或完整短语`blue light`的关键词或问句，03直接剔除，保留原文与“用户指定排除”的原因；06将`running`、`mirrored`、`rhinestone`、`folding`、`manification`、`blue light`直接加入“词组否定”Sheet，匹配方式为词组匹配，状态为“用户已确认”，相同词组及匹配方式只保留一次。此项按用户固定取舍执行，不再逐条询问；单词按整词识别，`blue light`按完整短语识别。`manification`按用户给出的原样拼写保留，与已有`magnification`分别列示。
 
 **`clear`与防蓝光意图的否定规则**：先判断`clear`修饰的对象。原搜索词仅为`clear`，或完整词句明确寻找透明镜片、防蓝光镜片或防蓝光眼镜时，将**实际完整原搜索词**列入“额外精准否定”，匹配方式为精准匹配；不截断、改写或扩展成更宽的否定，也不把裸词`clear`加入“词组否定”。`clear vision`、`clear view`、`clear frame`等不代表透明镜片或防蓝光商品意图，按本品事实和完整原句另行判断，不因含`clear`自动剔除。
 
