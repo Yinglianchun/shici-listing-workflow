@@ -1,0 +1,4 @@
+interface:
+  display_name: "广告搜索词复盘与词海增补"
+  short_description: "对照搜索词、竞品流量和现有词海，判断补词、精准承接或泛词分流"
+  default_prompt: "使用 $amazon-ads-review 复盘目标商品最近七天搜索词，更新原竞品流量词，对照已有词海判断补词还是处理泛词流量。"
