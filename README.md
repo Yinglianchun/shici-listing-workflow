@@ -7,4 +7,4 @@
 
 新项目最终四份Excel：本品资料与页面改动建议、QA与A+问答、投放分级关键词与问句、描述素材。空模板在templates。当前Skill按本品资料、投放词句、QA与A+、描述素材四块执行；每块先补材料表单，填完发“1”执行，块内连续完成。最终四表完成后清理agent生成的临时JSON，原始输入和预处理接手材料保留。资料、当前子体、本次投放与文案可用性分别判断，本次不投的词可留作有依据的文案或恢复到其他已确认子体。
 
-Skill位于skills/listing-material-workflow/SKILL.md；操作见本地工作台使用说明.md。预处理程序只做机械整理，agent不运行本地语义工作流代跑。
+[Listing 素材整理 Skill](skills/listing-material-workflow/SKILL.md)负责四表整理，[词海广告创建 Skill](skills/amazon-ads-word-sea/SKILL.md)接手已复核的投放分级表。操作见本地工作台使用说明.md。预处理程序只做机械整理，agent不运行本地语义工作流代跑。
