@@ -5,9 +5,11 @@
 
 按用户当前任务选择入口；一个请求涉及多项时按依赖衔接，只执行本轮要求的范围。
 
+“广告复盘”“看看最近的广告”“看看某SKU的广告情况”等自然说法直接触发广告复盘入口，无需用户点名 Skill。
+
 | 任务 | 入口 |
 |---|---|
-| 广告搜索词复盘、更新竞品流量词、对照已有词海判断补词或处理泛词流量 | [amazon-ads-review](skills/amazon-ads-review/SKILL.md) |
+| 广告复盘、看看最近的广告、查看广告情况或搜索词、更新竞品流量词、判断补词或泛词分流 | [amazon-ads-review](skills/amazon-ads-review/SKILL.md) |
 | 筛选商品定投竞品ASIN、按图核对竞品、反查竞品并整理投放候选词 | [amazon-competitor-targeting](skills/amazon-competitor-targeting/SKILL.md) |
 | 整理素材、关键词分级与语义去重、商品事实、五点／QA／A+／描述及四表 | [listing-material-workflow](skills/listing-material-workflow/SKILL.md) |
 | 按已复核分级表制定或创建词海广告，配置组合、竞价、预算和否定词 | [amazon-ads-word-sea](skills/amazon-ads-word-sea/SKILL.md) |
