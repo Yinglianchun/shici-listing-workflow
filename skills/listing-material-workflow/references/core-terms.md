@@ -33,14 +33,15 @@
 
 ## 完整核心匹配
 
-- 女性人群的`women`、`womens`、`women's`、`women’s`为同序等价语形，`men`按另一人群判断。用户指定的女性后置完整核心为`sunglasses for women` = `sunglasses womens` = `sunglasses women`。项目确认采用这个核心时，按原词中连续出现的完整短语匹配同一个核心块。`for`和语形差异均不增加属性。女性前置的`women sunglasses`等写法按自身词序和项目确认的核心匹配。`sun glasses`和`sunglasses`各自独立。
+- 女性人群的`women`、`womens`、`women's`、`women’s`为同序等价语形，`men`按另一人群判断。用户指定的女性后置完整核心为`sunglasses for women` = `sunglasses womens` = `sunglasses women`。当`sunglasses woman`表达女款太阳镜时，也匹配这个后置核心。项目确认采用这个核心时，按原词中连续出现的完整短语匹配同一个核心块。`for`和等价语形均不增加属性。女性前置的`women sunglasses`等写法按自身词序和项目确认的核心匹配。`sun glasses`和`sunglasses`各自独立。
 - `sunglasses men`和`mens sunglasses`是用户确认的两个独立核心泛词。男士款或成人男女款项目确认适用并采用时，按原词中的完整短语分别匹配，每条裸核心各计0级。仅女款及其他不适用的商品或子体从候选中排除这两条。两种词序分别留档，各自保留点击、订单、周搜索量和竞价。
 - `polarized sunglasses`只在本品或目标子体有已核实的偏光事实，且本项目确认其为完整核心时使用。按原词中连续出现的完整短语匹配，核心内的`polarized`计入0级核心。仅确认了`sunglasses`时，偏光作为有依据的核心外属性计1项；非偏光或偏光状态未证实时，按03处理事实冲突或待确认的偏光表达。
-- 在原词中匹配一个完整核心，保留原词顺序及各核心块的边界。匹配多个获确认的核心时，选覆盖原文限定最多的一条；覆盖相同时，可优先选该行CoreTerm里确实匹配的已确认核心。其余独立限定按原文计级。所选核心已包含的同一属性重复出现时只计一次，同字修饰不同对象时分别判断。投放素材是否重复统一回到[06唯一规则入口](../SKILL.md#06去重标准属性内部等价与核心前后位置)。
+- 新分级和复核旧表都从原始关键词或完整原问重新匹配05确认且适用于当前子体的核心，保留原词顺序及核心边界。原CSV的CoreTerm及旧表核心、等级和Modifiers仅作追溯。匹配多个核心时选覆盖原文限定最多的一条，并列时按原文主要限定和项目统一口径选择并留依据。其余独立限定按原文计级。所选核心已包含的同一属性重复出现时只计一次，同字修饰不同对象时分别判断。投放素材是否重复统一回到[06唯一规则入口](../SKILL.md#06去重标准属性内部等价与核心前后位置)。
 
 | 原始表达 | 本项目确认的适用核心 | 属性数及Modifiers |
 |---|---|---|
 | `sunglasses for women` / `sunglasses womens` / `sunglasses women` | 女性后置完整核心 | 0，留空 |
+| `black sunglasses woman` | 女性后置完整核心 `sunglasses women` | 1，`black` |
 | `vintage sunglasses for women` | 女性后置完整核心 | 1，`vintage` |
 | `vintage sunglasses for women` | 仅`sunglasses` | 2，`vintage + for women` |
 | `sunglasses men` | 男士或成人男女款项目采用`sunglasses men` | 0，留空 |
