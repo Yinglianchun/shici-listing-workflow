@@ -106,15 +106,15 @@ description: 整理AI拓词与本品出单词，复盘广告搜索词并形成�
 
 本轮用户提供的不同v版本都纳入：同一ASIN/站点的v2/v3/v4等可能使用不同核心泛词，不能默认仅取最新。先汇总每个版本的核心候选并集中确认，再合并各版素材按文本去重；同文重复汇总来源和核心候选，不丢失其他版本独有文本/核心。v版本不是子体，版本号也不是商品属性。仅用户明确指定旧版被替代或不参与时排除；不自行搜集未提供的历史项目。
 
-判重以双方完整、实际使用的关键词表达为基础；问句在06提炼后比较该Sheet内的关键表达，同时对照完整原问核实没有丢失限定。用Type分流，用ID关联来源，不能依赖旧Level、Modifiers、Intent或Evidence判断重复。去他牌时同时保存原文、移除的品牌和处理后的文本。
+06以原始关键词和完整原问判重，先核对它们的完整核心、限定和修饰关系，再生成投放表达。用Type分流，用ID关联来源，旧Level、Modifiers、Intent或Evidence仅供回查。去他牌时同时保存原文、移除的品牌和处理后的文本。
 
 01仅按大小写、全半角、空格及末尾无实质标点进行基础规范化，合并**规范化后完全相同**的原句，保留词序。单复数、women/womens/所有格、for women等词汇或语法变体在01**不提前合并**，即使写在带限定的长尾词中也是如此；整词、同序、连续包含只记候选。women和men是不同人群。脚本用法见[机械清洗](references/mechanical-cleaning.md)。
 
-women、womens、women's、women’s在**核心匹配与分级**时视为同一人群表达。06去重按下文统一标准核验；women与men是不同人群，不能合并。
+女性人群语形及指定等价核心按[完整核心匹配](references/core-terms.md#完整核心匹配)核对，投放判重统一按06执行。
 
 03筛选本品适用性。04按词序、单复数、语法变体和包含关系组织比较候选，**只记录差异，不执行合并**；06再按下文新标准核验。原问和原关键词不受比较分组影响。
 
-例如 `women sunglasses` 与 `sunglasses women` 在确认属于没有额外限定的同一核心时，06可合并；`retro women sunglasses` 与 `women sunglasses retro` 虽含同样的词，但语序不同，必须分别保留。`red frame blue lenses sunglasses` 与 `blue frame red lenses sunglasses` 的颜色修饰对象不同，更必须分别保留。
+例如 `red frame blue lenses sunglasses` 与 `blue frame red lenses sunglasses` 的颜色修饰对象不同，必须分别保留。
 
 **03强制先对照00的本品事实基准，再筛词句。** 不能只扫品牌或凭拓词Evidence判断适用性。对于每一条原始Keyword及完整原问（包括参考ASIN、合并来源和去品牌后的候选），逐项识别其中**实际宣称或预设**的数字＋单位、重量、尺寸部件、颜色对应部件、材质、结构、功能、人群及子体限定，与00原文和已确认补充逐项比对；使用明确的`本品/当前子体支持`、`事实冲突`、`证据不足待确认`、`其他已确认子体`、`中性确认问题`等去向，并保留可核对的事实依据与原始来源。不允许以竞品ASIN的Evidence、旧Modifiers、旧适用性结果或原词出现频率代替本品依据。确认冲突的肯定关键词/预设问句退出正向与文案池，证据不足的肯定表达不得放行，已确认其他子体独立备用。一般类别词或未宣称具体属性的普通用途词无需凭空要求实测；中性问句可保留给QA，但提炼的肯定广告词仍需独立核验。必须完成该门槛后才能进入04、05和06，核对记录留在03步骤备份及现有排除/依据页。
 
@@ -140,7 +140,7 @@ women、womens、women's、women’s在**核心匹配与分级**时视为同一�
 
 **投放表Keyword（A列）标点规则**：普通关键词及已提炼的长问投放表达删除无实质意义的标点符号，标点作为分隔时用空格代替，不能把单词粘在一起；**连接词的连字符`-`必须保留**，如`non-polarized`、`cat-eye`、`anti-glare`。破折号类连字符可规范为`-`但不得删除连接关系；数字小数点、合法千位分隔、单位/范围的必要符号须先按原意识别，不得清理后改变参数或否定意义。否定缩写先展开再删除撇号，不能把can't变成can。问句的分流、执行顺序及短问例外统一见「06去重与问句输出顺序（唯一规则入口）」。
 
-核心泛词为0级，核心之外每个独立语义限定加1，不数单词，也不数方向。**所有属性计数以本项目用户确认的完整核心词为起点**，先选一条确实匹配的最完整核心，再识别剩余限定；核心已含women等人群信息不再计，不能制定脱离当前核心的统一“性别必计一项”规则。**复合属性通用判定**：属性计数以独立语义限定为单位，不以单词数量、词性或修饰词数量为依据。按描述对象区分分级层次：镜框、镜片主体的材质、颜色、框型结构等独立属性分别计数；鼻托、铰链等附属部件的完整规格整体计1项，即使同时包含该附属部件的调节、材质、加固等修饰，也不按内部修饰词拆项。颜色仍作为独立属性计数，不并入部件规格。例如gold full frame中gold与full frame分别计1项，合计2项。不同部件规格或部件规格之外的独立限定仍分别计数。其他复合表达按完整语义判断，多个词共同构成一个完整属性时整体计1项。必须结合完整表达、修饰对象及上下文判断，不能仅看词汇表面形式。例：`gradient grey lens`的渐变灰色整体为1项、`14cm arm length`为1项、`beach vacation`为1项；`adjustable silicone nose pad`、`silicone nose pad`、`adjustable nose pad`各为一种附属部件规格，均计1项，复数写法同样处理；`reinforced metal hinges`作为完整加固金属铰链规格也计1项；`gold frame grey lenses`分别描述框色和片色，计2项。同一护理动作及其操作方式/所用介质也按一个完整属性计数：`hand wash with mild soap`（原词句也可能写作`hand wash mild soap care`）表达的是使用温和肥皂手洗的同一清洁护理方式，整体计1项，不把`hand wash`与`mild soap`拆成两项；若同时出现`provided pouch`或`storage pouch`，该配件属于另一对象，另计1项。例子仅用于说明判断方法，不作固定词库或一律套用的分类。`functional nose pads`为1项；女性身份与脸型适配是不同限定，均在核心外时分别计数，不合并成一个具体人群。例如以`sunglasses`为核心时，`small face women`、`narrow face women`、`for women with wide faces`均计2项；`lightweight sunglasses for women`若核心为`sunglasses`则`lightweight`与`for women`独立计2项，若本项目确认并选用`women sunglasses`为核心则仅`lightweight`计1项。保留每项原文短语在Modifiers中，不凭形容词或单词数量机械加级。同一条命中多个已确认核心泛词时，只选一个覆盖原文限定最多、最具体的完整核心，不拼接多个核心。覆盖相同时可优先采用该行核心词列（如CoreTerm）里已确认且确实匹配的核心。其他未被选中核心所含、而所选核心尚未覆盖的独立限定仍计入属性等级，不将两个核心拼成零级；所选核心已包含的同一属性在句中重复出现时不再加级；同字修饰不同对象时仍分别判断。方向只用于归类和选题。同一方向可有多个独立限定，必须在Modifiers分别列出再计数；附属部件的完整规格按上述规则整体计数；其余限定只合并明确同义或父子重复的表述。风格词按原文中不同的限定分别计数，即使风格相近也不合并。90s retro写成90s + retro，y2k trendy写成y2k + trendy，各计2项。例如核心是women sunglasses时，Y2K fashionable metal sunglasses for women 的限定是 Y2K + fashionable + metal，算3级；若核心只有sunglasses，for women也计入，算4级。不能把Y2K与fashionable仅因都属风格方向就算一项。核心已含driving时不再重复计算；14cm arm length、fit over prescription glasses、beach vacation各是一项；beach vacation是一个完整场景，不能按beach和vacation拆成两项；fishing和golf分别计数。UV400和UV protection分别在不同表达中出现时，各自计1项并保留原文；只有在同一表达中描述同一防护限定时才合计1项，Modifiers优先写原文中更具体的UV400。人群信息是否计级按本行实际选中的已确认核心判断：女性与脸型适配在核心外时分列Modifiers并分别计数；核心已含women时不重复计算女性，只计剩余脸型。因此以women sunglasses为核心时，small face women仍只有脸型1项；slim sunglasses for narrow face也只有核心外的narrow face 1项。
+核心泛词为0级，核心之外每个独立语义限定加1，不数单词，也不数方向。**所有属性计数以本项目用户确认的完整核心词为起点**，先选一条确实匹配的最完整核心，再识别剩余限定；核心已含women等人群信息不再计，不能制定脱离当前核心的统一“性别必计一项”规则。**复合属性通用判定**：属性计数以独立语义限定为单位，不以单词数量、词性或修饰词数量为依据。按描述对象区分分级层次：镜框、镜片主体的材质、颜色、框型结构等独立属性分别计数；鼻托、铰链等附属部件的完整规格整体计1项，即使同时包含该附属部件的调节、材质、加固等修饰，也不按内部修饰词拆项。颜色仍作为独立属性计数，不并入部件规格。例如gold full frame中gold与full frame分别计1项，合计2项。不同部件规格或部件规格之外的独立限定仍分别计数。其他复合表达按完整语义判断，多个词共同构成一个完整属性时整体计1项。必须结合完整表达、修饰对象及上下文判断，不能仅看词汇表面形式。例：`gradient grey lens`的渐变灰色整体为1项、`14cm arm length`为1项、`beach vacation`为1项；`adjustable silicone nose pad`、`silicone nose pad`、`adjustable nose pad`各为一种附属部件规格，均计1项，复数写法同样处理；`reinforced metal hinges`作为完整加固金属铰链规格也计1项；`gold frame grey lenses`分别描述框色和片色，计2项。同一护理动作及其操作方式/所用介质也按一个完整属性计数：`hand wash with mild soap`（原词句也可能写作`hand wash mild soap care`）表达的是使用温和肥皂手洗的同一清洁护理方式，整体计1项，不把`hand wash`与`mild soap`拆成两项；若同时出现`provided pouch`或`storage pouch`，该配件属于另一对象，另计1项。例子仅用于说明判断方法，不作固定词库或一律套用的分类。`functional nose pads`为1项；女性身份与脸型适配是不同限定，均在核心外时分别计数，不合并成一个具体人群。例如以`sunglasses`为核心时，`small face women`、`narrow face women`、`for women with wide faces`均计2项；`lightweight sunglasses for women`若核心为`sunglasses`则`lightweight`与`for women`独立计2项，若本项目确认并选用女性后置完整核心则仅`lightweight`计1项。保留每项原文短语在Modifiers中，不凭形容词或单词数量机械加级。同一条命中多个已确认核心泛词时，只选一个覆盖原文限定最多、最具体的完整核心，不拼接多个核心。覆盖相同时可优先采用该行核心词列（如CoreTerm）里已确认且确实匹配的核心。其他未被选中核心所含、而所选核心尚未覆盖的独立限定仍计入属性等级，不将两个核心拼成零级；所选核心已包含的同一属性在句中重复出现时不再加级；同字修饰不同对象时仍分别判断。方向只用于归类和选题。同一方向可有多个独立限定，必须在Modifiers分别列出再计数；附属部件的完整规格按上述规则整体计数；其余限定只合并明确同义或父子重复的表述。风格词按原文中不同的限定分别计数，即使风格相近也不合并。90s retro写成90s + retro，y2k trendy写成y2k + trendy，各计2项。例如选用已确认的女性后置完整核心时，Y2K fashionable metal sunglasses for women 的限定是 Y2K + fashionable + metal，算3级；若核心只有sunglasses，for women也计入，算4级。不能把Y2K与fashionable仅因都属风格方向就算一项。核心已含driving时不再重复计算；14cm arm length、fit over prescription glasses、beach vacation各是一项；beach vacation是一个完整场景，不能按beach和vacation拆成两项；fishing和golf分别计数。UV400和UV protection分别在不同表达中出现时，各自计1项并保留原文；只有在同一表达中描述同一防护限定时才合计1项，Modifiers优先写原文中更具体的UV400。人群信息是否计级按本行实际选中的已确认核心判断：女性与脸型适配在核心外时分列Modifiers并分别计数；核心已含women时不重复计算女性，只计剩余脸型。例如选用女性后置完整核心时，`sunglasses for women with small faces`只计脸型1项；以`slim sunglasses`为核心时，`slim sunglasses for narrow face`只计核心外的脸型1项。
 
 **主体与附属部件对照例**：以`sunglasses`为核心，`metal full frame sunglasses`的Modifiers为`metal + full frame`，计2项；`sunglasses with adjustable silicone nose pads`的Modifiers为`with adjustable silicone nose pads`，计1项。判断依据是主体属性与附属部件规格的分级层次，不是英文词组的长短。
 
@@ -148,7 +148,7 @@ women、womens、women's、women’s在**核心匹配与分级**时视为同一�
 
 先确认本次核心词口径，不能为降低等级临时把修饰词并入核心。以已确认的women’s sunglasses为核心时：women’s sunglasses为0级；full frame women’s sunglasses为1级（全框结构）；gold frame women’s sunglasses为1级（金色镜框）；gold full frame women’s sunglasses为2级（金色镜框＋全框结构）。women已在核心中，不重复计数，frame作为部件名也不额外计数。这不等于所有核心之外的性别词一律不计数。直引号/弯引号写法不应改变同一核心的等级。
 
-完整核心按含义匹配，不按字面词序匹配：women sunglasses、women’s sunglasses、sunglasses for women是同一核心概念的写法；若已确认为核心，三者都为0级，不因for多算属性。若本次核心仅为sunglasses，则女性是核心之外的一个限定。多条核心候选不能拆成一堆免费成分任意拼接，也不能在同一条记录里同时套多个核心减级；写明实际采用的完整核心及剩余限定。
+按原词匹配一个已确认的完整核心，规则与例子见[完整核心匹配](references/core-terms.md#完整核心匹配)。女性后置的指定等价写法在同一个核心块内匹配。偏光事实和`polarized sunglasses`核心均已确认时，整个核心计0级。写明实际选中的核心及其余独立限定。
 
 How do I clean these sunglasses?没有额外商品限定，为0级；清洁是提问方向，不额外加级。属性数不是搜索量或竞价等级，不照搬旧Level或Modifiers分块。先给长短问各自分级，短问不得继承长问的等级。属于不同等级时仍分别保留，例如核心为sunglasses时，oval sunglasses 在「0～1级-关键词」Sheet（属性数1），lightweight oval sunglasses 在「2级-关键词」Sheet（属性数2）。后者完整包含前者的词序，两条仍各自保留。
 
@@ -163,7 +163,9 @@ non-polarized/non polarized、anti-glare/anti glare、non-slip/non slip分别识
 **06关键词/问句去重总原则：属性内部看严格语义等价，完整属性短语与核心词之间看前后位置。** 先确定本项目已确认的**完整核心词**，再识别属性短语及其修饰对象；属性计数和去重是两种判断：`adjustable silicone nose pad`、`silicone nose pad`、`adjustable nose pad`分别都计1项，但各自包含的调节性、材质信息不同，不能仅因同为1项或共享nose pad就相互合并；去重时须保留完整属性短语及其语义关系。只在**同素材类型、同本品/子体及适用范围、同一核心、同一组实际属性/数值/单位/修饰对象/否定与条件**的前提下比较：
 - **必须分别保留**：一条将完整属性短语放在核心词前，另一条放在核心词后，即使意思一样（`14cm arm length sunglasses` 与 `sunglasses with 14cm arm length`）。多属性时也不得通过交换完整属性块与核心词的相对位置来合并；不能因为同级、同题、同答案或普通同义改写就删除。
 - **允许合并**：属性与核心词的前后位置**相同**，只存在属性短语**内部的无损词序变换**（`adjustable silicone nose pads sunglasses` 与 `silicone adjustable nose pads sunglasses`），或确定等价的单复数、所有格、词内连字符/空格、词形变体，或仅增减不改变修饰关系的**非必要介词**（`sunglasses with 14cm arm length` 与 `sunglasses 14cm arm length`）。合并前逐项确认没有丢失、增加或改变任何属性、条件、对象、否定、数字、范围、修饰关系；不能因字形接近就把`lightweight`与`light`自动视为同义。例如`sunglasses women`与`sunglasses for women`仅增加`for`，人群含义、修饰关系及其相对核心的位置不变，06可合并，01仍分别保留。介词是否影响语义由完整表达判断，`with`与`without`不能混同。
-- **保留边界**：`red frame blue lenses`与`blue frame red lenses`虽单词集合相同，但颜色修饰对象变了，必须分别保留。`retro`与`vintage`等普通同义替换不能自动合并。不能把多个已确认核心自由拼接后冒充同一核心。无法确定属性内部顺序交换是否无损时，默认保留两条。
+- **保留边界**：`red frame blue lenses`与`blue frame red lenses`虽单词集合相同，但颜色修饰对象变了，必须分别保留。`retro`与`vintage`等普通同义替换不能自动合并。不能把多个已确认核心自由拼接后冒充同一核心。已确认的男士核心`sunglasses men`与`mens sunglasses`是两个独立条目，按各自词序匹配并保留。无法确定属性内部顺序交换是否无损时，默认保留两条。
+- 指定的女性后置核心按[完整核心匹配](references/core-terms.md#完整核心匹配)识别`sunglasses for women`、`sunglasses womens`、`sunglasses women`的等价核心块（含同序所有格语形）。裸核心可归并；带长尾时，只有其余词句、限定及相对核心的位置符合本节条件才归并。例如`vintage sunglasses for women`与`vintage sunglasses womens`同为1级且可归并，保留一条原始表达及全部变体；`vintage sunglasses women`与`sunglasses women vintage`同为1级但分别保留。一般词序及`sunglasses`与`sun glasses`分别核对、分别保留。用户另有词序合并裁定时，记录并执行其明确指定的词句、商品及范围。
+- 代表行只用于整理展示。不同原搜索词各自保留点击、订单、周搜索量及实际竞价，分级等价和素材合并均不跨词加总、转移或继承这些数据；广告复盘仍按同一原词的既有基础格式口径累计。
 - **执行**：01仍只处理机械规范化后完全相同的原句；04只标候选；新增规则只在06生成A列前按完整原文逐对核验。去重时直接选择一条**原始完整表达**为代表，禁止LLM用` | `拼接两问或擅自改写；被合并变体与来源留在步骤备份的原文追溯和合并映射中，不作为最终展示Sheet。完整原问仍供QA使用。已确认裸核心的等价写法仍可在同类型同范围内归并，但不能借此把**有独立属性**的前后位置变化抹掉。
 
 **抽象适用性评价可等价去重，具体属性必须保留**：06比较`good for xxx`、`enough for xxx`、`suitable for xxx`及其他仅表达相同适用性评价的写法时，若评价词不包含尺寸、耐用性、舒适性等具体属性，且xxx对象/场景、完整核心、属性相对核心的位置、其他属性、否定、数值及条件均相同，可视为重复合并；不只限于列举的三个词，也不将所有形容词一律视为等价。例如`sunglasses good for daily wear`、`sunglasses enough for daily wear`与`sunglasses suitable for daily wear`可合并。`small enough for narrow face`包含具体的`small`及`for narrow face`；以`sunglasses`为核心且两者均在核心外时，Modifiers写`small enough + for narrow face`，计2项，不能与仅有抽象评价的`good for narrow face`合并。`durable enough`等同理，保留具体属性，不另把enough拆成一项。选一条原始完整表达为代表，保留全部原问、变体及来源供QA覆盖核验；01仍不提前合并。
@@ -247,11 +249,11 @@ A+备用问句可比较多个有本品依据的问题类型，挑最适合前台
 投放词句的等级展示按**素材类型分Sheet**：**「0～1级-关键词」「0～1级-问句」**、2级关键词/问句、3级关键词/问句、4级及以上关键词/问句，共8个等级Sheet。0级和1级只合并展示位置，**每行B列属性数仍分别填写0或1**，不把等级混为一个等级；0级关键词进入关键词页，0级原问及其提炼表达进入问句页，不再建立混合素材类型的「0级核心词」Sheet，也不增加素材类型列。各等级的关键词和问句始终分表，不跨素材类型去重。
 
 06按等级处理04的候选。
-- 除单列至「1级+」的词外，0级与1级的关键词放入「0～1级-关键词」，0级与1级的问句统一放入「0～1级-问句」，各表按属性数0→1升序展示；**B列保留实际属性数0/1**。这两张等级页承载0～1级精准否定候选，不重复汇入「词组否定」或其他否定页；出单词同样分级，按已确认的词海分流策略处理。自有品牌关键词统一归入「1级+」并跳过批量否定。关键词与问句不可跨Sheet合并。对于没有任何额外限定的已确认同一核心词，06可合并单复数、women/womens/所有格及`for women`等明确等价的裸核心写法，保留一个代表及全部来源；实际搜索词报告中的每条原搜索词、原词序和订单仍单独留档，不因页面合并转移或虚构订单。自家品牌词按前述规则保留。
+- 除单列至「1级+」的词外，0级与1级的关键词放入「0～1级-关键词」，0级与1级的问句统一放入「0～1级-问句」，各表按属性数0→1升序展示；**B列保留实际属性数0/1**。这两张等级页承载0～1级精准否定候选，不重复汇入「词组否定」或其他否定页；出单词同样分级，按已确认的词海分流策略处理。自有品牌关键词统一归入「1级+」并跳过批量否定。关键词与问句不可跨Sheet合并。核心等价、代表选择和原搜索词数据按06唯一规则入口处理。自家品牌词按前述规则保留。
 - 2级及以上作广泛投放。先独立重算核心词、Modifiers和等级，再统一按上文06标准判重，不另设高等级例外。关键词与问句各自按素材类型和所在Sheet核查，不跨Sheet合并。保留原始搜索词、来源和订单映射，不冒领销售数据。
 - 问句去重及A/F生成统一按「06去重与问句输出顺序（唯一规则入口）」执行，原问与全部变体保留供QA读取。
 
-**1级关键词周搜索量复查**：完成06分级、待确认项清零后，从「0～1级-关键词」和「1级+」的正向关键词区提取实际属性数为1的词，去重后查询；「1级+」的查询结果沿用该页的分流规则。先用Sif的`query_quota`检查额度，再按每批1—10词调用`market_get_keyword_history`，使用目标站点、`granularity=week`并取Sif返回的最近完整周。严格筛选周搜索量大于1000的词，在同一份投放工作簿新增「1级周搜量>1000」Sheet，列为Keyword、属性数、核心词、Modifiers、原文、周搜索量、数据周、站点、数据源，按周搜索量降序排列。该Sheet是原1级关键词的派生汇总，不移动或删除原等级行，也不改变等级；无命中时保留表头并在统计中写0条，Sif未返回数据的词及查询状态保存在步骤备份。
+**1级关键词周搜索量复查**：完成06分级、待确认项清零后，从「0～1级-关键词」和「1级+」的正向关键词区提取实际属性数为1的词，按原搜索词去重并查询对应词的周搜量；跨词语形及词序等价仍各用自身周搜数据；「1级+」的查询结果沿用该页的分流规则。先用Sif的`query_quota`检查额度，再按每批1—10词调用`market_get_keyword_history`，使用目标站点、`granularity=week`并取Sif返回的最近完整周。严格筛选周搜索量大于1000的词，在同一份投放工作簿新增「1级周搜量>1000」Sheet，列为Keyword、属性数、核心词、Modifiers、原文、周搜索量、数据周、站点、数据源，按周搜索量降序排列。该Sheet是原1级关键词的派生汇总，不移动或删除原等级行，也不改变等级；无命中时保留表头并在统计中写0条，Sif未返回数据的词及查询状态保存在步骤备份。
 
 
 **额外精准否定的两项检查**。03筛词前核对本轮选定的10个相似竞品的差异词，按目标站点的最近完整周选出周搜索量大于1000、且明确指向目标子体不具备的款式或属性的完整原词。06交付前将这些词和最近两年累计点击超过5次、总订单为0的本品原搜索词，与已有精准否定逐词核对。已有的词补记依据，其余加入「额外精准否定」，匹配方式为精准。核对口径和来源字段见[广告复盘说明](references/applicability-and-advertising.md#广告搜索词报表的三种用途)。
