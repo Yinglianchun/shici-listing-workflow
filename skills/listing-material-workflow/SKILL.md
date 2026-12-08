@@ -142,7 +142,7 @@ description: 整理AI拓词与本品出单词，复盘广告搜索词并形成�
 
 **投放表Keyword（A列）标点规则**：普通关键词及已提炼的长问投放表达删除无实质意义的标点符号，标点作为分隔时用空格代替，不能把单词粘在一起；**连接词的连字符`-`必须保留**，如`non-polarized`、`cat-eye`、`anti-glare`。破折号类连字符可规范为`-`但不得删除连接关系；数字小数点、合法千位分隔、单位/范围的必要符号须先按原意识别，不得清理后改变参数或否定意义。否定缩写先展开再删除撇号，不能把can't变成can。问句的分流、执行顺序及短问例外统一见「06去重与问句输出顺序（唯一规则入口）」。
 
-**06逐条重判核心。** 用原始关键词或完整原问匹配05确认且适用于当前子体的全部核心。选一个实际匹配、覆盖语义限定最多的完整核心，再重写核心词、Modifiers和等级。原CSV的CoreTerm及旧表核心、等级和Modifiers仅作追溯。具体规则见[完整核心匹配](references/core-terms.md#完整核心匹配)。
+**06逐条重判核心。** 用原始关键词或完整原问匹配05确认且适用于当前子体的全部核心，逐词识别含义一致的单复数、所有格及其他词形变体。选一个实际匹配、覆盖语义限定最多的完整核心，再重写核心词、Modifiers和等级。原CSV的CoreTerm及旧表核心、等级和Modifiers仅作追溯。具体规则见[完整核心匹配](references/core-terms.md#完整核心匹配)。
 
 核心泛词为0级，核心之外每个独立语义限定加1。核心已覆盖的人群或其他属性只计在核心内。
 
@@ -154,7 +154,7 @@ description: 整理AI拓词与本品出单词，复盘广告搜索词并形成�
 
 先确认本次核心词口径，不能为降低等级临时把修饰词并入核心。以已确认的women’s sunglasses为核心时：women’s sunglasses为0级；full frame women’s sunglasses为1级（全框结构）；gold frame women’s sunglasses为1级（金色镜框）；gold full frame women’s sunglasses为2级（金色镜框＋全框结构）。women已在核心中，不重复计数，frame作为部件名也不额外计数。这不等于所有核心之外的性别词一律不计数。直引号/弯引号写法不应改变同一核心的等级。
 
-按原词顺序识别已确认的完整核心及等价语形。若项目已确认女性后置核心 `sunglasses women`，`black sunglasses woman` 中的 `sunglasses woman` 表示女款时，核心采用 `sunglasses women`，Modifiers 只写 `black`，计1级，原始词序照存。每条只采用一个已确认核心。
+核心匹配保留原词顺序和各短语边界，等价词形按同一核心计级。每条只采用一个已确认核心。原词和投放去重沿用各自规则。
 
 How do I clean these sunglasses?没有额外商品限定，为0级；清洁是提问方向，不额外加级。属性数不是搜索量或竞价等级，不照搬旧Level或Modifiers分块。先给长短问各自分级，短问不得继承长问的等级。属于不同等级时仍分别保留，例如核心为sunglasses时，oval sunglasses 在「0～1级-关键词」Sheet（属性数1），lightweight oval sunglasses 在「2级-关键词」Sheet（属性数2）。后者完整包含前者的词序，两条仍各自保留。
 
