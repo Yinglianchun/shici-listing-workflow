@@ -26,19 +26,21 @@ def sheet(name,headers,rows=None,note='',header_row=4,widths=None):
 
 def blank_master_sheets(product_sections=True):
     plans=[sheet('统计摘要',['项目','关键词','问句','说明'],note='各阶段回填同一份总表；来源次数不是搜索量或真实买家频次。',widths=[30,16,16,64])]
+    plans.extend([
+        sheet('词组否定',['Keyword','否词类型','受挡搜索意图','为什么否','状态'],header_row=2,note=''),
+        sheet('否定方向建议',['候选词组','受挡搜索意图','判断','原因'],note='从本品分析提出，不能把其他商品的small、polarized等否定词直接照搬。'),
+        sheet('其他否定候选',['完整词句','类型','等级','原因','依据','来源ID','匹配方式']),
+    ])
     for name in GRADE_NAMES:
         for kind,headers in [('关键词',KW_HEADERS),('问句',Q_HEADERS)]:
             note='精准否定候选；不用于正向投放。' if name=='0-1级' else '正向投放候选；仅采用本品资料支持的素材。'
             if kind=='问句':note+=' A列填清洗后文本，C列完整原问不改；清洗前A列留空。'
             plans.append(sheet(name+'-'+kind,headers,note=note))
-    plans.insert(3,sheet('词组否定',['Keyword','否词类型','受挡搜索意图','为什么否','状态'],header_row=2,note=''))
     plans.extend([
         sheet('本品资料',['ASIN','标题','商品详情','用户待确认'],widths=[16,40,60,36]),
         sheet('子体备用',['Keyword','类型','适用子体','原因','本品依据','来源ASIN'],note='仅记录已确认子体支持的素材，不把偏光词统一当备用。'),
         sheet('已剔除-附原因',['Keyword','类型','不相关原因','属性数','核心词','Modifiers','Intent','Level(源表)','涉及ASIN'],note='保留完整原文及排除理由；不据此自动否定宽泛单词。'),
         sheet('待确认素材',['Keyword','类型','待确认原因','缺失资料','来源ASIN'],note='未作为已确认广告/描述素材；原问仍可参与QA选题。'),
-        sheet('否定方向建议',['候选词组','受挡搜索意图','判断','原因'],note='从本品分析提出，不能把其他商品的small、polarized等否定词直接照搬。'),
-        sheet('其他否定候选',['完整词句','类型','等级','原因','依据','来源ID','匹配方式']),
     ])
     for p in analysis_sheets({}):plans.append(sheet(p['name'],p['headers'],widths=p.get('column_widths')))
     if not product_sections:

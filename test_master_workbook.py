@@ -63,7 +63,10 @@ class MasterWorkbookTests(unittest.TestCase):
             with ZipFile(path) as z:
                 for name in z.namelist():
                     if name.endswith('.xml'):ET.fromstring(z.read(name))
-                text=z.read('xl/worksheets/sheet2.xml').decode()
+                names=[p['name'] for p in plans]
+                grade=names.index('0-1级-关键词')
+                self.assertEqual(names[grade-3:grade],['词组否定','否定方向建议','其他否定候选'])
+                text=z.read(f'xl/worksheets/sheet{grade+1}.xml').decode()
                 self.assertIn('ref="A4:',text)
                 self.assertNotIn('87247E',text)
 
