@@ -160,7 +160,7 @@ How do I clean these sunglasses?没有额外商品限定，为0级；清洁是�
 
 non-polarized/non polarized、anti-glare/anti glare、non-slip/non slip分别识别为同一完整属性，保留否定；titanium metal frame的同一材质父子项只计一次，描述整副眼镜重量的轻量与金属镜框规格分别计数；鼻托、铰链等附属部件的完整规格仍按前述规则整体计1项。区分镜框形状与适配脸型、框色与镜片色、自带度数与套戴兼容性；heart-shaped face不是心形镜框，prescription不能触词即删。
 
-**评价/程度限定与目标条件分别计数**：`suitable`本身按1项适用性评价计数，与`small enough`、`durable enough`类似；其完整适配对象、使用场景或结果条件另计。例如`suitable + for a narrow face`、`small enough + for a narrow face`、`durable enough + to not break easily`均为2项。`outdoor activities like hiking`整体是1个完整场景，不能拆成outdoor activities和hiking重复计数；另加shopping等独立活动才增加1项。因此`suitable + for outdoor activities like hiking`为2项，再加shopping为3项。for、to、like等连接形式本身不计数；本行核心已覆盖的对象信息不重复计。计级的suitable须保留在Modifiers和投放A列，长问提炼也不能把它当作提问外壳删掉；Are、Do等助动词仍不计级。鼻托、铰链完整规格继续按已确认附属部件口径处理。
+**按完整语义划分属性。** 从完整原词或原问选定核心后，判断每个修饰语的作用范围。形容词、程度词或评价语与其对象共同表达一个用途或购买意图时，Modifiers 保留完整短语，整体计 1 项。修饰语本身表达可独立判断的适配感受、性能或程度要求时，该限定与其适用对象、场景或结果分别计数。以同一核心 `sunglasses` 为例，`good for hiking` 表达徒步这一用途，Modifiers 写 `good for hiking`，计 1 项；`suitable for hiking` 还询问是否适合，写 `suitable + for hiking`，计 2 项。`a good Mother’s Day gift` 表达一个母亲节送礼意图，完整计 1 项。并列的独立用途分别计数，如 `good for hiking and fishing` 计 2 项。`suitable`本身按1项适用性评价计数，与`small enough`、`durable enough`类似；其完整适配对象、使用场景或结果条件另计。例如`suitable + for a narrow face`、`small enough + for a narrow face`、`durable enough + to not break easily`均为2项。`outdoor activities like hiking`整体是1个完整场景，不能拆成outdoor activities和hiking重复计数；另加shopping等独立活动才增加1项。因此`suitable + for outdoor activities like hiking`为2项，再加shopping为3项。for、to、like等连接形式本身不计数；本行核心已覆盖的对象信息不重复计。计级的suitable须保留在Modifiers和投放A列，长问提炼也不能把它当作提问外壳删掉；Are、Do等助动词仍不计级。鼻托、铰链完整规格继续按已确认附属部件口径处理。
 
 ## 06去重标准：属性内部等价与核心前后位置
 
@@ -174,7 +174,7 @@ non-polarized/non polarized、anti-glare/anti glare、non-slip/non slip分别识
 - 代表行只用于整理展示。不同原搜索词各自保留点击、订单、周搜索量及实际竞价，分级等价和素材合并均不跨词加总、转移或继承这些数据；广告复盘仍按同一原词的既有基础格式口径累计。
 - **执行**：01仍只处理机械规范化后完全相同的原句；04只标候选；新增规则只在06生成A列前按完整原文逐对核验。去重时直接选择一条**原始完整表达**为代表，禁止LLM用` | `拼接两问或擅自改写；被合并变体与来源留在步骤备份的原文追溯和合并映射中，不作为最终展示Sheet。完整原问仍供QA使用。已确认裸核心的等价写法仍可在同类型同范围内归并，但不能借此把**有独立属性**的前后位置变化抹掉。
 
-**抽象适用性评价可等价去重，具体属性必须保留**：06比较`good for xxx`、`enough for xxx`、`suitable for xxx`及其他仅表达相同适用性评价的写法时，若评价词不包含尺寸、耐用性、舒适性等具体属性，且xxx对象/场景、完整核心、属性相对核心的位置、其他属性、否定、数值及条件均相同，可视为重复合并；不只限于列举的三个词，也不将所有形容词一律视为等价。例如`sunglasses good for daily wear`、`sunglasses enough for daily wear`与`sunglasses suitable for daily wear`可合并。`small enough for narrow face`包含具体的`small`及`for narrow face`；以`sunglasses`为核心且两者均在核心外时，Modifiers写`small enough + for narrow face`，计2项，不能与仅有抽象评价的`good for narrow face`合并。`durable enough`等同理，保留具体属性，不另把enough拆成一项。选一条原始完整表达为代表，保留全部原问、变体及来源供QA覆盖核验；01仍不提前合并。
+**评价短语的去重沿用上述分级结果。** 对照完整原文，逐项核对修饰对象、独立限定及其相对核心的位置；等级和语义均一致的变体才可合并。`good for hiking` 与 `suitable for hiking` 虽然场景相同，后者多一项适用性评价，应各自保留。`small enough`、`durable enough` 等具体限定也随原句保留。
 
 
 
@@ -240,7 +240,7 @@ A+备用问句可比较多个有本品依据的问题类型，挑最适合前台
 
 ## 广告、否定与描述分别处理
 
-**通用词组否定的写法**：词组否定只填写排除词本身，不追加glasses、sunglasses等商品名，不因原词组中的位置不同重复列词。例如sports glasses与sports sunglasses统一为sports，kids glasses、kids sunglasses与sunglasses for kids统一为kids；kid与childrens保留各自写法。mirrored glasses改为mirrored。本轮固定清单为sports、kids、kid、childrens、prescription、progressive、reader、reading、bifocal、nearsighted、distance、magnification、foldable、running、mirrored、blue light、rhinestone、folding、manification，均按词组匹配列入模板，状态为“用户已确认”；同一排除词和匹配方式只留一次。这里的“前缀关键词”指排除词本身，不要求它出现在搜索词开头。词组否定表的填写口径不替代03对完整原词句的事实与用途判断。
+**通用词组否定的写法**：词组否定只填写排除词本身，不追加glasses、sunglasses等商品名，不因原词组中的位置不同重复列词。例如sports glasses与sports sunglasses统一为sports，kids glasses、kids sunglasses与sunglasses for kids统一为kids；kid与childrens保留各自写法。mirrored glasses改为mirrored。本轮固定清单为sports、kids、kid、childrens、prescription、progressive、reader、reading、bifocal、nearsighted、distance、magnification、astigmatism、shooting、foldable、running、mirrored、blue light、rhinestone、folding、manification，均按词组匹配列入模板，状态为“用户已确认”；同一排除词和匹配方式只留一次。这里的“前缀关键词”指排除词本身，不要求它出现在搜索词开头。词组否定表的填写口径不替代03对完整原词句的事实与用途判断。
 
 **用户固定排除词组**：遇到含独立单词`running`、`mirrored`、`rhinestone`、`folding`、`manification`或完整短语`blue light`的关键词或问句，03直接剔除，保留原文与“用户指定排除”的原因；06将`running`、`mirrored`、`rhinestone`、`folding`、`manification`、`blue light`直接加入“词组否定”Sheet，匹配方式为词组匹配，状态为“用户已确认”，相同词组及匹配方式只保留一次。此项按用户固定取舍执行，不再逐条询问；单词按整词识别，`blue light`按完整短语识别。`manification`按用户给出的原样拼写保留，与已有`magnification`分别列示。
 
