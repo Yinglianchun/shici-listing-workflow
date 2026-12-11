@@ -14,8 +14,8 @@ description: 复盘亚马逊广告表现与搜索词，按需用 Sif 更新竞�
 ## 规则复用与任务边界
 
 - 竞品选择、图片及子体匹配、反查来源记录，读取 [amazon-competitor-targeting](../amazon-competitor-targeting/SKILL.md) 的相应部分。已有竞品池时先复用，不重走首次发现，也不为凑数套用每档40～50词的选词规模。
-- 商品事实、已确认核心、属性计数和语义去重，读取 [listing-material-workflow](../listing-material-workflow/SKILL.md) 的「本品资料是判断依据」「分级与问句方向分开」及「06去重标准：属性内部等价与核心前后位置」。新增词沿用该商品已确认口径，不另造核心或合并规则。
-- 搜索词归因、历史出单、商品ASIN与文字查询的区分，以及否定范围，读取 [广告搜索词报表的三种用途](../listing-material-workflow/references/applicability-and-advertising.md#广告搜索词报表的三种用途)。分级与去重以主 Skill 的当前唯一规则入口为准。
+- 涉及补词时，先复用目标子体[事实](../listing-material-workflow/references/product-analysis.md)和[已确认核心](../listing-material-workflow/references/core-terms.md)，缺项先按对应规则补齐。再按[分级与语义去重](../listing-material-workflow/references/grading.md)对照该商品词海。
+- 搜索词归因、历史出单、商品ASIN与文字查询的区分，以及否定范围，读取 [广告搜索词报表的三种用途](../listing-material-workflow/references/applicability-and-advertising.md#广告搜索词报表的三种用途)。
 - 本轮只做广告复盘及增补判断，不自动重做四份Excel，不把完整Listing流程的分块等待或新项目材料清单套到已具备材料的局部复盘。确需修改分级表时，只处理新增词及受影响行；涉及广告创建时交给 [amazon-ads-word-sea](../amazon-ads-word-sea/SKILL.md)。
 
 ## 先定位材料
@@ -24,11 +24,7 @@ description: 复盘亚马逊广告表现与搜索词，按需用 Sif 更新竞�
 
 先找最新词海、商品事实与用户确认、历史竞品名单、搜索词报表、Sif反查资料，以及后续补词、创建回执和排除记录。结合文件内容、版本说明和后续人工修改确定基准，不只按文件名或修改时间选版本。词海核对包含等级页、出单词、保留测试、独立承接及本轮排除区。
 
-缺材料时按以下顺序补齐：
-
-1. 优麦云 MCP 查询本品搜索词；Sif MCP 查询竞品流量词或补充来源。参数按当前能力契约发现，复用已知店铺和站点。
-2. 同站点、同商品、同周期的现有文件可直接复用，只补缺失或过期部分。已有当天同口径反查时不重复扣点查询。
-3. MCP 不可用、报表缺字段或找不到词海文件时，一次列出缺少的材料，请用户手动导出或提供路径。缺失词海时可先分析流量，但不能把候选称为“现有词海未收录”。
+复用同站点、同商品、同周期的文件与当天同口径反查结果。缺失或过期时，按当前接口契约用优麦云补本品搜索词、Sif 补竞品流量词。仍缺字段、文件或路径时一次列明，请用户补充。词海缺失时可分析流量，候选的收录状态记为待核。
 
 ## 查搜索词并识别流量问题
 

@@ -18,7 +18,7 @@ class HandoffTests(unittest.TestCase):
                 self.assertNotIn('关键词分级空模板.xlsx',result['prompt'])
                 self.assertNotIn('另存采用明细和TXT',result['prompt'])
                 self.assertIn('同一份总表',result['prompt'])
-                self.assertTrue((folder/'使用的Skill/listing-material-workflow/references/stage-files-legacy.md').is_file())
+                self.assertTrue((folder/'使用的Skill/listing-material-workflow/references/grading.md').is_file())
 
     def test_pending_representatives_and_deleted_originals_are_separate(self):
         from handoff import NEW_STAGE_NAMES
@@ -47,8 +47,7 @@ class HandoffTests(unittest.TestCase):
             self.assertIn('03 高重合素材去重',result['prompt'])
             self.assertIn('完整包含',result['prompt'])
             copied=(folder/'使用的Skill/listing-material-workflow/SKILL.md').read_text(encoding='utf-8')
-            self.assertIn('03本品适用性筛选 → 04高重合比较',copied)
-            self.assertIn('旧程序',copied)
+            self.assertEqual(copied,(Path(__file__).parent/'skills/listing-material-workflow/SKILL.md').read_text(encoding='utf-8'))
 
     def test_each_stage_points_to_its_required_existing_outputs(self):
         with tempfile.TemporaryDirectory() as directory:

@@ -24,7 +24,8 @@ class SkillCleaningTests(unittest.TestCase):
         self.assertEqual(result['removed_rows']['zero_order_rows'],1)
         terms={r['用户搜索词']:r['订单数'] for r in result['terms']}
         self.assertEqual(terms['retro oval sunglasses for women'],21)
-        self.assertEqual(terms["women's sunglasses"],5)
+        self.assertEqual(terms["women's sunglasses"],3)
+        self.assertEqual(terms["womens sunglasses"],2)
         self.assertIn('binoculars',terms)
         self.assertIn('case for b0fg2cptcj',terms)
         self.assertEqual(result['total_orders'],29)
@@ -64,9 +65,9 @@ class SkillCleaningTests(unittest.TestCase):
             'women sunglasses','sunglasses womens',"women's sunglasses",'women’s sunglasses',
             'gold frame women sunglasses','women sunglasses without case','women sunglasses with case'])]
         result=helper['process'](rows,'dedup')
-        self.assertEqual(result['kept_rows'],5)
-        merged=next(g for g in result['records'] if len(g['source_rows'])==3)
-        self.assertEqual(merged['originals'],[rows[i] for i in (0,2,3)])
+        self.assertEqual(result['kept_rows'],6)
+        merged=next(g for g in result['records'] if len(g['source_rows'])==2)
+        self.assertEqual(merged['originals'],[rows[i] for i in (2,3)])
         self.assertEqual(rows[2]['Keyword'],"women's sunglasses")
 
     def test_frame_lens_roles_order_conditions_and_numbers_survive(self):
@@ -116,6 +117,11 @@ class SkillCleaningTests(unittest.TestCase):
         original=next(g for g in result['records'] if g['row']['Keyword'].startswith('womens'))
         self.assertEqual(original['row']['Original'],rows[0]['Original'])
 
+    def test_short_question_preserves_original_except_question_marks(self):
+        question = 'Are  these women’s  frames UV400？'
+        result = helper['process']([{'Type':'买家问句','Keyword':question}], 'ad-a')
+        self.assertEqual(result['records'][0]['row']['Keyword'], question[:-1])
+
     def test_standalone_cli_needs_no_repository_imports_and_preserves_input(self):
         with tempfile.TemporaryDirectory() as d:
             root=Path(d);script=root/'清洗脚本.py.txt';script.write_bytes(SCRIPT.read_bytes())
@@ -124,7 +130,7 @@ class SkillCleaningTests(unittest.TestCase):
             command=[sys.executable,str(script),'--mode','dedup','--input',str(source),'--output',str(output)]
             result=subprocess.run(command,cwd=root,capture_output=True)
             self.assertEqual(result.returncode,0,result.stderr)
-            self.assertEqual(json.loads(output.read_text(encoding='utf-8'))['kept_rows'],1)
+            self.assertEqual(json.loads(output.read_text(encoding='utf-8'))['kept_rows'],2)
             self.assertEqual(source.read_bytes(),original)
             self.assertNotEqual(subprocess.run(command,cwd=root,capture_output=True).returncode,0)
 

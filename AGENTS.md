@@ -3,20 +3,18 @@
 
 ## 亚马逊业务 Skill 路由
 
-按用户当前任务选择入口；一个请求涉及多项时按依赖衔接，只执行本轮要求的范围。
+按本轮交付物选择入口，复用已完成的前置结果。只说「整理词海／做投放表」时，从上下文确认商品角色；角色仍不明且会改变步骤时，只问这款是主推款还是其他子体。
 
-“广告复盘”“看看最近的广告”“看看某SKU的广告情况”等自然说法直接触发广告复盘入口，无需用户点名 Skill。
-
-广告复盘中用户说“直接补”，按广告复盘 Skill 的执行约定补入本轮明确清单，并创建、启用对应广告，不再重复确认。
-
-| 任务 | 入口 |
+| 常见说法 | 执行入口 |
 |---|---|
-| 广告复盘、看看最近的广告、查看广告情况或搜索词、更新竞品流量词、判断补词或泛词分流 | [amazon-ads-review](skills/amazon-ads-review/SKILL.md) |
-| 筛选商品定投竞品ASIN、按图核对竞品、反查竞品并整理投放候选词 | [amazon-competitor-targeting](skills/amazon-competitor-targeting/SKILL.md) |
-| 日常 Listing 改版、标题与五点优化、整理素材、关键词分级与语义去重、商品事实、五点／QA／A+／描述及四表 | [listing-material-workflow](skills/listing-material-workflow/SKILL.md) |
-| 按已复核分级表制定或创建词海广告，配置组合、竞价、预算和否定词 | [amazon-ads-word-sea](skills/amazon-ads-word-sea/SKILL.md) |
+| 主推款词海整理、主推款全量拓词、用这份八面马 CSV 给主推款做分级表 | [Listing · 主推款词海](skills/listing-material-workflow/SKILL.md#主推款词海) |
+| 非主推款子体投放整理、其他子体也做一下、按子体词海的方法做剩下的款、每个子体单独出投放表 | [Listing · 非主推款子体词海](skills/listing-material-workflow/SKILL.md#非主推款子体词海) |
+| Listing 改版、改标题或五点、分词分级、语义去重、做 QA／A+／长描述或整套四表 | [Listing 素材整理](skills/listing-material-workflow/SKILL.md) |
+| 找定投 ASIN、按图挑竞品、找同色竞品、子体找竞品并分析、反查指定竞品 | [竞品定投与反查](skills/amazon-competitor-targeting/SKILL.md) |
+| 广告复盘、看看最近的广告、看看某 SKU 的广告情况、最近七天搜索词、更新竞品流量词、判断补词或泛词分流 | [广告复盘](skills/amazon-ads-review/SKILL.md)。复盘中「直接补」授权补入明确清单并创建、启用对应广告 |
+| 按分级表做投放方案、按等级建词海广告、一词一活动、配置竞价预算和否定词 | [词海广告创建](skills/amazon-ads-word-sea/SKILL.md)，按请求交付方案或执行创建 |
 | 点名「Sif Listing 流量增长重构」或明确要求按 Sif 官方流程做 Listing 改版 | Sif 官方 Skill `sif-listing-growth-reconstruction` |
 | 点名「Sif 关键词流量争夺计划」，或要求按周期制定关键词增长计划、分配守词和测词预算 | Sif 官方 Skill `sif-keyword-traffic-capture` |
 | 点名「Sif 市场机会雷达」，或要求调研细分市场、验证新品或新配色的开发机会 | Sif 官方 Skill `sif-market-opportunity-radar` |
 
-日常广告复盘和 Listing 改版优先使用上表自有入口。仅要求用 Sif 查数据时，在当前入口调用 Sif。专项计划涉及实际投放时，分级沿用 listing-material-workflow，按已复核清单交给 amazon-ads-word-sea。
+仅用 Sif 查数据时沿用当前业务入口。Sif 专项计划进入实际投放时，依 Listing 规则分级，按已复核清单交接词海广告。
