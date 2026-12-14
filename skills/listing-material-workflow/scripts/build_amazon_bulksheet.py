@@ -3,6 +3,7 @@
 import argparse
 from collections import Counter
 from datetime import date
+from itertools import zip_longest
 import json
 import math
 from pathlib import Path
@@ -12,6 +13,9 @@ from openpyxl import load_workbook
 
 
 SHEET = "Sponsored Products Campaigns"
+BATCH_COUNT = 5
+MAX_BYTES = 30_000_000
+AUDIENCE_FIELDS = ("Audience ID", "Shopper Cohort Percentage", "Shopper Cohort Type")
 DEFAULT_TEMPLATE = Path(__file__).resolve().parents[1] / "assets/Amazon_AdvertisingBulksheetTemplate-seller.xlsx"
 FIELDS = (
     "Product", "Entity", "Operation", "Campaign ID", "Ad Group ID", "Portfolio ID",
@@ -94,7 +98,7 @@ def collect_negatives(campaign, campaign_id, group_id, keyword, location):
     return entries
 
 
-def build_rows(plan, book):
+def build_rows(plan, book, first_index=1):
     required_text(plan["account"], "account")
     required_text(plan["marketplace"], "marketplace")
     campaigns = plan["campaigns"]
@@ -110,7 +114,7 @@ def build_rows(plan, book):
     rows = []
     expected_negatives = Counter()
     used_names = set()
-    for index, campaign in enumerate(campaigns, 1):
+    for index, campaign in enumerate(campaigns, first_index):
         location = f"campaigns[{index}]"
         try:
             name = required_text(campaign["name"], "name")
@@ -156,6 +160,18 @@ def build_rows(plan, book):
                     "Entity": "Bidding Adjustment", "Placement": choice(placement, placements, "placement"),
                     "Percentage": decimal_value(percentage, "placement percentage", allow_zero=True),
                 })
+            if "audience" in campaign:
+                audience = campaign["audience"]
+                audience_id = required_text(audience["id"], "audience.id")
+                if not (audience_id.isascii() and audience_id.isdecimal()):
+                    raise ValueError("audience.id: expected the verified numeric ID as a string")
+                percentage = decimal_value(audience["percentage"], "audience.percentage")
+                if not float(percentage).is_integer():
+                    raise ValueError("audience.percentage: use whole percentage points")
+                rows.append(common | {
+                    "Entity": "Bidding Adjustment", "Audience ID": audience_id,
+                    "Shopper Cohort Percentage": percentage, "Shopper Cohort Type": "AUDIENCE_SEGMENT",
+                })
 
             negatives = collect_negatives(campaign, campaign_id, group_id, keyword, location)
             expected_negatives.update(negatives)
@@ -170,27 +186,26 @@ def build_rows(plan, book):
 
 
 def verify(path, headers, rows, expected_negatives):
+    indices = [headers.index(field) for field in
+               ("Campaign ID", "Ad Group ID", "Entity", "Match Type", "Keyword Text")]
+    observed = Counter()
     with path.open("rb") as file:
         book = load_workbook(file, read_only=True)
         try:
             records = book[SHEET].values
             if tuple(next(records)) != headers:
                 raise ValueError("saved workbook header differs from the official template")
-            actual = list(records)
+            for number, (actual, row) in enumerate(zip_longest(records, rows), 2):
+                if row is None or actual != tuple(row.get(field) for field in headers):
+                    raise ValueError(f"{path.name} row {number} differs from the reviewed upload plan")
+                if actual[indices[2]] in ("Negative Keyword", "Campaign Negative Keyword"):
+                    observed[tuple(actual[i] for i in indices)] += 1
         finally:
             book.close()
-    expected = [tuple(row.get(field) for field in headers) for row in rows]
-    if actual != expected:
-        raise ValueError("saved workbook rows differ from the reviewed upload plan")
-    columns = {field: headers.index(field) for field in FIELDS}
-    observed = Counter(
-        tuple(row[columns[field]] for field in ("Campaign ID", "Ad Group ID", "Entity", "Match Type", "Keyword Text"))
-        for row in actual
-        if row[columns["Entity"]] in ("Negative Keyword", "Campaign Negative Keyword")
-    )
     if observed != expected_negatives:
         raise ValueError("saved exact/phrase negatives differ in scope, match type, text or count")
     print(json.dumps({
+        "file": path.name, "bytes": path.stat().st_size, "rows": len(rows),
         "campaigns": sum(row["Entity"] == "Campaign" for row in rows),
         "ad_groups": sum(row["Entity"] == "Ad Group" for row in rows),
         "negative_exact_rows": sum(count for key, count in observed.items() if key[3] == "negativeExact"),
@@ -198,44 +213,100 @@ def verify(path, headers, rows, expected_negatives):
     }))
 
 
-def export(plan_path, output, template):
-    if output.suffix.casefold() != ".xlsx" or output.resolve() in (template.resolve(), plan_path.resolve()):
-        raise ValueError("--output must be a separate .xlsx file")
-    with plan_path.open(encoding="utf-8-sig") as file:
-        plan = json.load(file)
+def write_batch(plan, output, template, first_index):
     book = load_workbook(template)
     sheet = book[SHEET]
     headers = tuple(cell.value for cell in sheet[1])
-    if any(headers.count(field) != 1 for field in FIELDS):
+    fields = FIELDS + AUDIENCE_FIELDS if any("audience" in c for c in plan["campaigns"]) else FIELDS
+    if any(headers.count(field) != 1 for field in fields):
         raise ValueError("template is missing required headers or contains duplicate headers")
-    rows, expected_negatives = build_rows(plan, book)
+    rows, expected_negatives = build_rows(plan, book, first_index)
     if len(rows) > 1_048_575:
         raise ValueError("plan exceeds Excel row limit; divide the reviewed plan into separate batches")
     if sheet.max_row > 1:
         sheet.delete_rows(2, sheet.max_row - 1)
+    columns = {field: i for i, field in enumerate(headers, 1)}
     for index, row in enumerate(rows, 2):
-        for column, field in enumerate(headers, 1):
-            if row.get(field) is not None:
-                cell = sheet.cell(index, column, row[field])
-                if isinstance(row[field], str):
+        for field, value in row.items():
+            if value is not None:
+                cell = sheet.cell(index, columns[field], value)
+                if isinstance(value, str):
                     cell.data_type = "s"
+    book.save(output)
+    book.close()
+    if output.stat().st_size >= MAX_BYTES:
+        raise ValueError(f"{output.name} must be smaller than 30 MB; divide the plan into more upload rounds")
+    verify(output, headers, rows, expected_negatives)
+
+
+def batches(campaigns, count):
+    """Keep each campaign tree together and balance the expected data rows."""
+    weights = [4 + len(c.get("placement_adjustments", {})) + int("audience" in c)
+               + sum(len(c.get(field, [])) for field, *_ in NEGATIVE_LISTS) for c in campaigns]
+    remaining = sum(weights)
+    start = 0
+    for left in range(min(count, len(weights)), 0, -1):
+        stop = start + 1
+        size = weights[start]
+        target = remaining / left
+        # Reserve one campaign per later file. Stop at the closer side of the target.
+        while stop <= len(weights) - left:
+            if size + weights[stop] / 2 > target:
+                break
+            size += weights[stop]
+            stop += 1
+        yield start, campaigns[start:stop]
+        start = stop
+        remaining -= size
+
+
+def export(plan_path, output, template, *, split=False):
+    with plan_path.open(encoding="utf-8-sig") as file:
+        plan = json.load(file)
+    campaigns = plan["campaigns"]
+    if not isinstance(campaigns, list) or not campaigns:
+        raise ValueError("campaigns: expected at least one reviewed campaign")
+    names, targets = set(), set()
+    for c in campaigns:
+        name = required_text(c["name"], "name").casefold()
+        target = (required_text(c["sku"], "sku"), keyword_key(required_text(c["keyword"], "keyword")),
+                  required_text(c["match_type"], "match_type"))
+        if name in names or target in targets:
+            raise ValueError(f"duplicate campaign name or SKU/keyword/match combination: {name}")
+        names.add(name)
+        targets.add(target)
+    if split:
+        if output.exists() and (not output.is_dir() or any(output.iterdir())):
+            raise ValueError("--output-dir must be new or empty to avoid mixing upload batches")
+    elif output.suffix.casefold() != ".xlsx" or output.resolve() in (template.resolve(), plan_path.resolve()):
+        raise ValueError("--output must be a separate .xlsx file")
     output.parent.mkdir(parents=True, exist_ok=True)
     with TemporaryDirectory(dir=output.parent) as temporary:
-        candidate = Path(temporary) / "bulksheet.xlsx"
-        book.save(candidate)
-        verify(candidate, headers, rows, expected_negatives)
-        candidate.replace(output)
-    book.close()
+        folder = Path(temporary) / "verified"
+        folder.mkdir()
+        for part, (start, group) in enumerate(batches(campaigns, BATCH_COUNT if split else 1), 1):
+            filename = f"{part:02}_SP_{len(group)}.xlsx" if split else output.name
+            write_batch(plan | {"campaigns": group}, folder / filename, template, start + 1)
+        if split:
+            if output.exists():
+                for file in folder.iterdir():
+                    file.rename(output / file.name)
+            else:
+                folder.rename(output)
+        else:
+            (folder / output.name).replace(output)
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--plan", type=Path, required=True)
-    parser.add_argument("--output", type=Path, required=True)
+    destination = parser.add_mutually_exclusive_group(required=True)
+    destination.add_argument("--output-dir", type=Path, help="export five upload files, fewer for <5 campaigns")
+    destination.add_argument("--output", type=Path, help="legacy single workbook")
     parser.add_argument("--template", type=Path, default=DEFAULT_TEMPLATE)
     args = parser.parse_args()
     try:
-        export(args.plan, args.output, args.template)
+        export(args.plan, args.output_dir or args.output, args.template, split=args.output_dir is not None)
     except (KeyError, ValueError, TypeError, OSError) as exc:
         parser.exit(1, f"{exc}\n")
 
