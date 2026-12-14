@@ -81,6 +81,8 @@ def collect_negatives(campaign, campaign_id, group_id, keyword, location):
                 raise ValueError(f"{location}.{field}: exceeds {word_limit} words or 80 characters: {word!r}")
             blocks_keyword = positive == normalized
             if match == "negativePhrase":
+                if normalized in {"round", "lens"}:
+                    raise ValueError(f"{location}.{field}: standalone phrase negative would block relevant searches: {word!r}")
                 blocks_keyword = f" {normalized} " in f" {positive} "
             if blocks_keyword:
                 raise ValueError(f"{location}.{field}: conflicts with positive keyword: {word!r}")

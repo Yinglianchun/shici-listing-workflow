@@ -1,5 +1,11 @@
 # 固定核心与补词
 
+## 跨产品已确认核心
+
+所有眼镜产品及子体在 00 和 05 的核心清单中直接列入 `shades`、`sunnies`、`glasses`、`women glasses`、`glasses for women`，来源记「用户长期确认」。即使 CSV 未列出或换款、换配色，也不逐款重问。下文的候选筛选和补充确认只针对其他核心。
+
+03 仍按完整原意核对商品、子体和人群。裸词 `glasses` 表示宽泛眼镜类目，不推定处方、阅读、偏光等需求。06 按[完整核心匹配](#完整核心匹配)计算等级。适用的裸核心为 0 级，核心内的女性限定不重复计数。保留前后词序，按完整单词匹配，不能从 `sunglasses` 中截取 `glasses`。
+
 ## 00 收集与确认
 
 1. 有 CSV 时先从本轮[选定的全部版本](intake-and-materials.md)逐份提取 CoreTerm/Category，保留原文、文件或消息和适用子体。无显式字段时说明情况，不把全部 Keyword 当核心。只有 ASIN 可先做 00，第二块开始前补确认。
@@ -13,11 +19,8 @@
 |---|---|
 | `sunglasses` | 普通太阳镜通用类目候选 |
 | `sun glasses` / `Sun glasses` | 太阳镜分词写法候选，保留来源原文 |
-| `glasses` | 宽泛眼镜类目，核对当前商品类型及投放目的后提议 |
 | `women sunglasses` | 女性太阳镜相关商品候选 |
 | `womens sunglasses` | 与女性前置的`women sunglasses`同序等价 |
-| `women glasses` | 女性眼镜宽泛类目候选，核对本品女性定位及投放目的 |
-| `glasses for women` | 女性眼镜宽泛类目的另一种写法候选，核对本品女性定位及投放目的 |
 | `sunglasses for women` / `sunglasses womens` / `sunglasses women` | 用户指定的女性后置完整核心候选 |
 | `sun glassesfor women` | **按用户要求特意保留的错误拼写原文**，不要自动更正成`sun glasses for women`，只作候选，须用户明确确认是否采用 |
 | `sunglasses men` | 男士或成人男女款适用的独立核心候选，核对本品/子体范围 |
@@ -26,7 +29,6 @@
 | `black sunglasses` | 本次商品/子体有已确认黑色外观时提议，注明黑色对应镜框、镜片或整体的采用范围 |
 | `oversized sunglasses` / `oversize sunglasses` | 本品已确认采用大框/oversized定位时提议，保留两种原始写法 |
 | `Aviators` | 本品已确认属于aviator飞行员款式时提议 |
-| `shades` | 在太阳镜语境中作为通用类目称呼候选 |
 | `oversized aviators` | 本品同时符合oversized大框定位及aviator款式时提议 |
 | `night driving sunglasses` | 依商品用途、页面证据和投放策略确认 |
 | `night driving glasses` | 依产品类型和适用性确认 |
@@ -47,6 +49,9 @@
 
 | 原始表达 | 本项目确认的适用核心 | 属性数及Modifiers |
 |---|---|---|
+| `sunnies` | `sunnies` | 0，留空 |
+| `women glasses` | `women glasses` | 0，留空 |
+| `vintage glasses for women` | `glasses for women` | 1，`vintage` |
 | `sunglasses for women` / `sunglasses womens` / `sunglasses women` | 女性后置完整核心 | 0，留空 |
 | `black sunglasses woman` | 女性后置完整核心 `sunglasses women` | 1，`black` |
 | `vintage sunglasses for women` | 女性后置完整核心 | 1，`vintage` |
@@ -62,5 +67,5 @@
 
 ## 结项保留与下次复用
 
-05 实际采用的完整核心逐条写入本品过程资料“确认表单”，记第二块、核心泛词、本品类型、ASIN／子体、事实来源及确认结果。交付前核对可读性。下次 00 读取历史确认记录，标明历史来源与新款依据，经确认后复用。
+05 实际采用的完整核心逐条写入本品过程资料“确认表单”，记第二块、核心泛词、本品类型、ASIN／子体、事实来源及确认结果。交付前核对可读性。下次 00 直接沿用跨产品已确认核心。其他项目专用核心标明历史来源与新款依据，经确认后复用。
 历史参考 `B0BW8JZ279_关键词分组_核心泛词与属性.xlsx` 的 `L0_核心泛词` 含 night driving sunglasses、night driving glasses、night vision glasses、polarized sunglasses、sun glasses、sunglasses、glasses。后续确认的 women sunglasses 及变体也按项目范围采用。

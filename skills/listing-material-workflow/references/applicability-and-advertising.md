@@ -51,5 +51,6 @@
 
 - **固定排除**遇独立单词 `running`、`mirrored`、`rhinestone`、`folding`、`manification` 或完整短语 `blue light`，03 直接剔除词句并记「用户指定排除」，06 保留词组否定。manification 原样保留，与 magnification 分列。明确防蓝光商品意图同时核对完整原词的精准否定。
 - **按类型判断**明确寻找阅读镜、近视镜、专用运动眼镜或儿童眼镜本身时，03 剔除并记原因。普通运动场景、家长佩戴、套戴或比较另判。本品或纳入的已确认子体属于对应类型时移除该类型的预置排除和否定。small、polarized 等按本款判断。
+- **保护有效搜索意图**。新建、简化和复用旧表时，`round`、`lens` 均不得单独作为词组否定，忽略大小写和首尾空格。`round face` 表达脸型，`lens` 可出现在正常镜片需求中。区分圆框与圆脸，保留有意义的完整表达。只有具体意图冲突时，复核更具体的词组或按完整原搜索词评估精准否定。不得从正向词和原问中删掉这两个词。
 - **新增提议**按人群、颜色部位、功能及意图找最小排除词组。逐条反查正向词、出单词、品牌词、变体、相反及兼容表达，如 non polarized、without spring hinges、fit over prescription glasses。备注误伤风险。仅整条意图冲突时提议完整精准否定。新提议先集中确认，注明理由和状态。待确认项、排除问句、普通 0～1 级精准候选不自动进词组表。
 - 两种否定分别复核目标和范围，实际执行按[词海广告授权](../../amazon-ads-word-sea/SKILL.md)。参考 [Amazon Ads 商品推广投放指南](https://advertising.amazon.com/library/guides/targeting-with-sponsored-products)。
