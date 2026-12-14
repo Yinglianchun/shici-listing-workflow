@@ -1,51 +1,34 @@
-# 初步机械清洗脚本
+# 机械清洗与候选排序
 
-01之前：先选本轮各版本CSV，运行core-terms模式抽取CoreTerm/Category候选，再由agent预填集中确认表单，问核心泛词是否需要补充。此模式不要求Keyword字段、不改原文、不推断全部Keyword都是核心。
+用 Python 标准库运行随 Skill 附带的 `scripts/clean_materials.py.txt`。Excel 先转 CSV 或 JSON 行对象数组，保留文件名、原行号、原文和来源字段。普通模式用 `Keyword`、`Type` 或 `kind`（keyword、question、unknown），跨页带 `sheet`，跨站带 `Marketplace`。核心、报表模式用各自字段。
 
-`python scripts/clean_materials.py.txt --mode core-terms --input 各版本素材.json --output "步骤备份/00_本品分析/核心候选.json"`
+## 00 提取与 01 入池
 
-第01步：用户使用的AI环境支持代码运行时，默认由当前agent在该环境运行scripts/clean_materials.py.txt；不要求用户电脑安装Python，不需要API Key或第三方包。文件是Python源码，保留.txt后缀便于传递，直接交给Python解释器即可。无代码环境时用文件工具完成相同规则，不声称脚本已执行。
+```sh
+python scripts/clean_materials.py.txt --mode core-terms --input 各版本素材.json --output "步骤备份/00_本品资料/核心候选.json"
+python scripts/clean_materials.py.txt --mode sales-terms --input 年度搜索词.csv --output "步骤备份/01_基础去重/年度出单词.json"
+python scripts/clean_materials.py.txt --mode dedup --input 输入.csv --output "步骤备份/01_基础去重/基础清洗.json"
+```
 
-脚本只合并**格式规范化后完全重复**：统一大小写、空格、全半角及已约定末尾标点，原文保留。**01 dedup、ad-a及sales-terms模式均不提前合并women/womens/所有格、for women、单复数或调序变体**。核心匹配按[完整核心匹配](core-terms.md#完整核心匹配)，投放去重按[06原文去重与问句输出](grading.md#06去重标准属性内部等价与核心前后位置)。关键词和问句均保留原词序，按原文核对属性、部件归属、否定、数值与条件。
+- `core-terms` 逐版原样提取 CoreTerm/Category，无需 Keyword。按[核心词候选与确认](core-terms.md)预填表单。
+- `sales-terms` 从[完整报表](applicability-and-advertising.md#广告搜索词报表的三种用途)派生出单子集。默认读「用户搜索词」「订单数」，异名用 `--term-column`、`--orders-column` 映射。用户确认的导出表头后首行为总计，脚本默认跳过。已去总计或首行为真实数据时加 `--keep-first-row`。
+- 另去汇总行、空查询、零单及整格商品 ASIN（B 开头、10 位字母数字且含数字，忽略大小写）。短语中含 ASIN 或普通 B 开头单词保留。只取订单明确大于 0 的行，缺失或不明集中核对。每份报告独立执行，格式重复合计订单后降序排列。`terms` 为两列结果，`records` 按 keyword 入池。
+- 只有销售额的另一类报表按真实字段取销售额大于 0 的行，不调用 `sales-terms`。核对搜索词或关键词、商品范围、店铺、时间、金额及币种，在依据或备注保留来源、金额和期间。销售额与订单分别记录。
+- `dedup` 在同页、同站、同类型内只合并大小写、空格、全半角及无实质尾标点规范化后完全相同的原文。保留词序、单复数、所有格、women/womens、for women 等变体及各自业绩。`records` 中 `row` 为代表行，`originals` 和 `source_rows` 追溯原文与行号。
 
-同顺序、整词连续完整包含仅写containment_candidates，记录short_id/long_id、双方文本及pending_applicability状态；id对应records的original_order，即输入行序号。双方仍保留在records，不因包含链间接删除，也不把sun当作sunglasses中的完整词。候选只在相同sheet、站点和素材类型中比较。比较包含关系时必须按整词和实际限定判断。women 与 men 是不同人群，字母重合不构成重复或包含。women sunglasses 与 men sunglasses、for women 与 for men 均分别保留；women、womens、women’s 的等价拼写规则仅在女款写法之间适用。03确认本品适用性后，由04判断完整覆盖并记候选，06逐条分级、按完整原文判重后再提炼。完全包含只是一条比较线索，不能据此直接删行。06生成A列前的去重统一引用[06原文去重与问句输出](grading.md#06去重标准属性内部等价与核心前后位置)。长短问仍原样留供QA，不用回答相同替代判重。新增限定或独立用途时分别保留。
+## 02 排序、03 去品牌与 06 格式化
 
-脚本可字面排序、移除已确认品牌及清理广告A列标点。问句长度边界与处理顺序统一引用[06原文去重与问句输出](grading.md#06去重标准属性内部等价与核心前后位置)；ad-a仅格式化已完成去重的输入，不再合并记录，超限未提炼原问返回pending交给06处理。
+02 读取 01 的 records，按字面重合或实际计算的 embedding 排近候选，脚本只做字面处理。同序整词连续包含记入 `containment_candidates`，short_id/long_id 对应 original_order，保留双方文本和 pending_applicability 状态。sun 与 sunglasses、men 与 women 不构成整词包含。保存临时 JSON，03 核事实后由 04 比较，排序、包含链和相似度都不删行。
 
-输入为CSV或JSON行对象数组，必须有Keyword；Type或kind区分keyword和question，无法确认的标unknown，不按词序合并。跨Sheet输入加sheet字段，避免把不同表页互相删除；来源或其他列放同一行对象即可保留。Excel用环境表格工具读取为行对象，不把原文或来源字段改成清洗值。
+```sh
+python scripts/clean_materials.py.txt --mode strip-brands --brands brands.json --input 输入.csv --output "步骤备份/03_本品适用性/去品牌待筛.json"
+python scripts/clean_materials.py.txt --mode ad-a --input 广告A列及原文.json --output "步骤备份/06_提炼复核分级/广告A列清理.json"
+```
+
+- `strip-brands` 在 03 筛选前按字符串数组移除已确认他牌，排除名单不含自家品牌。保留原文及移除记录，按[03 适用性](applicability-and-advertising.md)复核剩余表达。
+- `ad-a` 只格式化[06 原文判重](grading.md#06去重标准属性内部等价与核心前后位置)后的 Keyword，保留其他字段，清理结果相同也逐行保留。长问由代理先提炼并另存 OriginalQuestion。未提炼超限问句与含义不明的数字逗号进入 pending。英文千位分隔转为原数值，普通分隔逗号换空格，否定缩写先展开再去撇号。
+- pending 先回查原文，仍缺依据时[集中确认](intake-and-materials.md#集中提问规则)。结果和映射存步骤备份，按当前块接续。
 
 ## 脚本拿不到时
 
-能运行代码时，由当前agent在项目临时目录用Python标准库写一个小脚本，只实现本轮实际需要的处理。用 `csv.DictReader`（兼容UTF-8 BOM）或 `json` 读取各来源，按上文的字段及范围分组。每组输出代表行及全部原文和来源行号（`records` 中的 `row`、`originals`、`source_rows`），将包含或高度重合的词句另记为比较候选。保留输入文件，输出临时JSON。涉及核心词、出单词、已确认品牌或广告标点时，只按本文对应规则增加所需处理。
-
-运行真实素材前，先用几行样例确认：同顺序且格式规范化后完全相同的原词保留一个代表，原文都在；`sunglasses for women`、`sunglasses womens`、`sunglasses women`在01分别保留，在06命中本项目已确认的指定核心后再按统一规则判重；`vintage sunglasses women`与`sunglasses women vintage`分别保留；红框蓝片与蓝框红片各有一条。检查结果再处理原始素材。03的适用性由当前agent判断，04只整理对比候选、06先依[06原文去重规则](grading.md#06去重标准属性内部等价与核心前后位置)完成原始词句去重，再生成A列。环境不能运行代码时，使用可用的文件或表格工具处理，按实际能力说明完成了哪些步骤。
-
-## 年度用户搜索词报告
-
-分级前导入，不等最后才拼表。默认「广告搜索词」导出按本品口径关联当前项目，直接读取文件名或报告里已有的时间范围。无ASIN列不需要再确认报表范围。只有已知跨商品或资料明确冲突时才核对，未提供子体明细时按本品汇总使用；01先用sales-terms模式机械整理，再并入拓词池，接02排序、03适用性、04比较候选、05固定核心、06按原文分级判重。若项目已经完成分级，只对新增报告做同样整理、核对和分级后更新总表，不仅按词长塞进已有等级，也不重跑无关QA或描述。
-
-`sales-terms` 只在派生的出单词子集里选取“用户搜索词”“订单数”两列，不要求额外销售额列。广告复盘另保留完整明细和零订单行，见[广告搜索词报表的三种用途](applicability-and-advertising.md#广告搜索词报表的三种用途)。按用户确认的此类导出格式，保留表头，默认直接删除表头后的第一条数据行（总订单汇总行），不依赖其文字识别。若输入已经手动删过该行，调用时加--keep-first-row，避免误删第一条真实搜索词。脚本也移除第一列值为“总订单数/合计/总计/Grand Total”等的汇总行、空搜索词、0订单行，以及整格为B开头10位字母数字且含数字的ASIN行（忽略大小写）。不按B开头就删普通单词，不删除仅包含ASIN的完整搜索短语。只保留订单数明确大于0的行，订单数缺失或不明确时不猜成0，留给agent在本轮集中核对。
-
-`python scripts/clean_materials.py.txt --mode sales-terms --input 年度搜索词.csv --output "步骤备份/01_基础去重/年度出单词.json"`
-
-若原列名不同，先读表头，再用`--term-column "实际搜索词列名" --orders-column "实际订单列名"`映射。Excel先用环境表格工具转CSV或行对象JSON，不要求用户电脑装Python。terms只包含两列的整理结果；records可直接进入后续流程，原词变体保留在originals中，Type标为keyword。
-
-同一份完整年度导出中，只按大小写、空格、全半角及无实质尾部标点合并格式重复并累计订单，按订单数降序；women/womens/所有格等变体即使属于同一核心概念，也不在报告整理时直接合并订单，原词订单始终分开留档；不做语义去重、不把近义场景强行合并。不同产品、不同报告或重叠时间窗分开执行，不把重复导出直接叠加订单。与AI拓词合并时保留订单依据，但不给AI拓词编造订单。随后移除竞品品牌时，订单始终属于原始搜索词，不能把“miu miu sunglasses”订单冒充为去品牌后的“sunglasses”自然出单。
-
-若提供的是有销售额而没有订单数的另一类报告，按实际字段筛销售额大于0并保留指标，不伪造订单数，也不调用sales-terms强猜列。此脚本不自行判断哪个出单词适用、值得投或应否定。
-
-当前只做01时使用：
-`python scripts/clean_materials.py.txt --mode dedup --input 输入.csv --output "步骤备份/01_基础去重/基础清洗.json"`
-
-第02步承接01输出：读取基础清洗.json中的records，row为保留文本，originals及source_rows为来源映射；结合containment_candidates和字面顺序组织比较候选。可按文本重合度把只疑似换序或单复数变化的表达排近，例如 women sunglasses / sunglasses women。排序和分组只供当前agent在03之后的04比较，不更改去重结果。无需重复dedup；脚本不提供embedding，不据字面排序或包含关系删除语义近似项。完成02保存临时JSON，继续第二块的03，不额外交付阶段Excel。
-
-当前只做06且agent已提炼关键表达后使用：
-`python scripts/clean_materials.py.txt --mode ad-a --input 广告A列及原文.json --output "步骤备份/06_提炼复核分级/广告A列清理.json"`
-
-03筛选前可先用去品牌模式，只移除brands.json所列他牌，原文及其他属性留档，之后由agent筛剩余表达：
-`python scripts/clean_materials.py.txt --mode strip-brands --brands brands.json --input 输入.csv --output "步骤备份/03_本品适用性/去品牌待筛.json"`
-brands.json为品牌字符串数组，不能包含自有品牌。此模式不会自动判断剩余表达适用；竞品型号或缺失比较对象仍需agent核对。
-
-ad-a不会将完整问题自动变成关键词。它只清理输入Keyword字段并保留其他字段，按清理结果去重。普通分隔逗号换空格、单引号删除；英文千位分隔转为原数值，其他数字逗号含义不明时进入pending，先问清或由agent核对，不丢弃、不擅改尺寸。否定缩写先展开。
-
-records中的row用于后续计算及四份最终Excel，originals和source_rows暂留JSON供计算，pending由agent集中放入当前块材料表单。块内保存临时JSON后继续依赖顺序；新缺项补齐并发“1”后接着当前块，块完成更新对应Excel。四份最终Excel完整可读、原问关联与排除依据已落表后，保留“步骤备份/”供复核。以后清理直接删除该目录即可。
+在项目临时目录用 Python 标准库 `csv.DictReader`（UTF-8 BOM）或 `json` 实现所需模式，保留原文件、代表行、全部来源及比较候选。无代码环境用文件或表格工具按同一规则处理，记录实际完成步骤。先试几行，确认格式重复合并，01 分别保留 sunglasses for women、sunglasses womens、sunglasses women，属性跨核心换位或框片颜色对调也分别保留。
