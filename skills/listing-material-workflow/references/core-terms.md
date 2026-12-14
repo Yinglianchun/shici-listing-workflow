@@ -2,7 +2,7 @@
 
 ## 跨产品已确认核心
 
-所有眼镜产品及子体在 00 和 05 的核心清单中直接列入 `shades`、`sunnies`、`glasses`、`women glasses`、`glasses for women`，来源记「用户长期确认」。即使 CSV 未列出或换款、换配色，也不逐款重问。下文的候选筛选和补充确认只针对其他核心。
+所有眼镜产品及子体在 00 和 05 的核心清单中直接列入 `shades`、`sunnies`、`glasses`、`women glasses`、`glasses for women`。适用女款的太阳镜同时列入 `women sunglasses` 和 `sunglasses women` 两种词序，来源记「用户长期确认」。即使 CSV 或旧表未列出，换款、换配色也不逐款重问。下文的候选筛选和补充确认只针对其他核心。
 
 03 仍按完整原意核对商品、子体和人群。裸词 `glasses` 表示宽泛眼镜类目，不推定处方、阅读、偏光等需求。06 按[完整核心匹配](#完整核心匹配)计算等级。适用的裸核心为 0 级，核心内的女性限定不重复计数。保留前后词序，按完整单词匹配，不能从 `sunglasses` 中截取 `glasses`。
 
@@ -19,9 +19,8 @@
 |---|---|
 | `sunglasses` | 普通太阳镜通用类目候选 |
 | `sun glasses` / `Sun glasses` | 太阳镜分词写法候选，保留来源原文 |
-| `women sunglasses` | 女性太阳镜相关商品候选 |
-| `womens sunglasses` | 与女性前置的`women sunglasses`同序等价 |
-| `sunglasses for women` / `sunglasses womens` / `sunglasses women` | 用户指定的女性后置完整核心候选 |
+| `women sunglasses` / `womens sunglasses` | 已确认的女性前置核心，允许隔词 |
+| `sunglasses for women` / `sunglasses womens` / `sunglasses women` | 已确认的女性后置核心，允许隔词 |
 | `sun glassesfor women` | **按用户要求特意保留的错误拼写原文**，不要自动更正成`sun glasses for women`，只作候选，须用户明确确认是否采用 |
 | `sunglasses men` | 男士或成人男女款适用的独立核心候选，核对本品/子体范围 |
 | `mens sunglasses` | 男士或成人男女款适用的独立核心候选，核对本品/子体范围 |
@@ -42,7 +41,8 @@
 ## 完整核心匹配
 
 - 对每个已确认核心逐词识别等价写法，包括名词单复数、所有格及含义相同的词形、拼写或标点变体。核对品类、人群、功能和修饰对象，确认实际含义一致后按同一核心计级。保留项目已经区分的核心顺序和边界。原词明确表达的数量、套装、否定或其他独立限定照常计级。原词和各自数据照存，是否合并投放词另按06去重规则判断。
-- 女性人群的`women`、`womens`、`women's`、`women’s`为同序等价语形，`men`按另一人群判断。用户指定的女性后置完整核心为`sunglasses for women` = `sunglasses womens` = `sunglasses women`。当`sunglasses woman`表达女款太阳镜时，也匹配这个后置核心。项目确认采用这个核心时，按原词中连续出现的完整短语匹配同一个核心块。`for`和等价语形均不增加属性。女性前置的`women sunglasses`等写法按自身词序和项目确认的核心匹配。`sun glasses`和`sunglasses`各自独立。
+- **女款太阳镜核心无需连续。** 在完整关键词或问句中，女性指太阳镜的佩戴人群时，前置按 `women sunglasses`，后置按 `sunglasses women`。允许中间隔一个或多个属性。单复数、所有格（如 `woman`、`women`、`womens`、`woman's`、`women’s`、`sunglass`、`sunglasses`）和无实义的 `for` 均不改变匹配。只扣除核心实际覆盖的词，中间及两侧的独立属性照计，女性不再单列。保留原投放词序和各自来源，C 列可沿用项目的同序写法 `womens sunglasses`、`sunglasses for women`。`sun glasses` 与 `sunglasses` 仍独立。
+- 已确认的长核心含上述女款组合时，女性与品类之间也允许隔词，其他组成部分仍按已确认的顺序匹配。优先选覆盖独立限定最多的已确认核心，同等覆盖时优先选含女款的核心。替换核心后，原核心中未被新核心覆盖的限定回到 Modifiers。不能因两种女款词序均成立就自动新增其他组合核心。仅指收礼人等其他对象时，按原意核对修饰关系。
 - `sunglasses men`和`mens sunglasses`是用户确认的两个独立核心泛词。男士款或成人男女款项目确认适用并采用时，按原词中的完整短语分别匹配，每条裸核心各计0级。仅女款及其他不适用的商品或子体从候选中排除这两条。两种词序分别留档，各自保留点击、订单、周搜索量和竞价。
 - `polarized sunglasses`只在本品或目标子体有已核实的偏光事实，且本项目确认其为完整核心时使用。按原词中连续出现的完整短语匹配，核心内的`polarized`计入0级核心。仅确认了`sunglasses`时，偏光作为有依据的核心外属性计1项；非偏光或偏光状态未证实时，按03处理事实冲突或待确认的偏光表达。
 - 新分级和复核旧表都从原始关键词或完整原问重新匹配05确认且适用于当前子体的核心，保留原词顺序及核心边界。原CSV的CoreTerm及旧表核心、等级和Modifiers仅作追溯。匹配多个核心时选覆盖原文限定最多的一条，并列时按原文主要限定和项目统一口径选择并留依据。其余独立限定按原文计级。所选核心已包含的同一属性重复出现时只计一次，同字修饰不同对象时分别判断。投放素材是否重复统一回到[06唯一规则入口](grading.md#06去重标准属性内部等价与核心前后位置)。
@@ -55,7 +55,12 @@
 | `sunglasses for women` / `sunglasses womens` / `sunglasses women` | 女性后置完整核心 | 0，留空 |
 | `black sunglasses woman` | 女性后置完整核心 `sunglasses women` | 1，`black` |
 | `vintage sunglasses for women` | 女性后置完整核心 | 1，`vintage` |
-| `vintage sunglasses for women` | 仅`sunglasses` | 2，`vintage + for women` |
+| `women sunglasses` / `woman’s sunglasses` / `womens sunglasses` | 女性前置核心 | 0，留空 |
+| `sunglasses gradient lens women everyday` | `sunglasses women` | 2，`gradient lens + everyday` |
+| `women gradient lens sunglasses everyday` | `women sunglasses` | 2，`gradient lens + everyday` |
+| `sunglasses metal arms for women hiking` | `sunglasses women` | 2，`metal arms + hiking` |
+| `aviator sunglasses with gold frame for women` | 已确认 `aviator sunglasses for women` | 1，`gold frame` |
+| `womens aviator sunglasses` | 女性前置核心，未另确认含 aviator 的前置组合 | 1，`aviator` |
 | `sunglasses men` | 男士或成人男女款项目采用`sunglasses men` | 0，留空 |
 | `mens sunglasses` | 男士或成人男女款项目采用`mens sunglasses` | 0，留空 |
 | `vintage mens sunglasses` | 男士或成人男女款项目采用`mens sunglasses` | 1，`vintage` |
@@ -63,9 +68,9 @@
 | `vintage polarized sunglasses` | 已确认偏光但仅采用`sunglasses` | 2，`vintage + polarized` |
 | `sunglasses polarized` | 已确认偏光，项目仅确认`polarized sunglasses`和`sunglasses` | 1，`polarized`，实际命中`sunglasses` |
 
-例如项目确认了`oval sunglasses`和女性后置完整核心，`oval sunglasses for women`只选一个核心，剩下的`for women`或`oval`计1项。以`sunglasses`为核心时，`for women with wide faces`包含女性身份与脸型适配两项；女性已由所选核心覆盖时只计其余脸型限定。以`slim sunglasses`为核心，`slim sunglasses for narrow face`仅计脸型1项。
+例如 `oval sunglasses for women` 同时命中 `oval sunglasses` 和 `sunglasses for women` 时，选后者，剩下 `oval` 计 1 项。`sunglasses for women with wide faces` 只计 `wide faces`。以 `slim sunglasses` 为核心时，`slim sunglasses for narrow face` 仅计脸型 1 项。
 
 ## 结项保留与下次复用
 
 05 实际采用的完整核心逐条写入本品过程资料“确认表单”，记第二块、核心泛词、本品类型、ASIN／子体、事实来源及确认结果。交付前核对可读性。下次 00 直接沿用跨产品已确认核心。其他项目专用核心标明历史来源与新款依据，经确认后复用。
-历史参考 `B0BW8JZ279_关键词分组_核心泛词与属性.xlsx` 的 `L0_核心泛词` 含 night driving sunglasses、night driving glasses、night vision glasses、polarized sunglasses、sun glasses、sunglasses、glasses。后续确认的 women sunglasses 及变体也按项目范围采用。
+历史参考 `B0BW8JZ279_关键词分组_核心泛词与属性.xlsx` 的 `L0_核心泛词` 含 night driving sunglasses、night driving glasses、night vision glasses、polarized sunglasses、sun glasses、sunglasses、glasses。

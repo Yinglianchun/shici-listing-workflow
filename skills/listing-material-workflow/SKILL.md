@@ -21,7 +21,7 @@ description: 词海广告整理、主推款全量词海、八面马 CSV 分级�
 
 ### 各档执行与验收
 
-眼镜产品的 00、05 直接纳入[五个跨产品已确认核心](references/core-terms.md#跨产品已确认核心)，无需逐款确认。整理或复用否定清单时，按[词组否定规则](references/applicability-and-advertising.md#词组否定)排除单独的 `round`、`lens`。
+眼镜产品的 00、05 直接纳入[跨产品已确认核心](references/core-terms.md#跨产品已确认核心)，无需逐款确认。女款太阳镜的 `sunglasses women` 和 `women sunglasses` 都是核心，允许中间插入属性，单复数、所有格及不改变意思的 `for` 不影响计级。按[完整核心匹配](references/core-terms.md#完整核心匹配)复核关键词、问句和合成词。整理或复用否定清单时，按[词组否定规则](references/applicability-and-advertising.md#词组否定)排除单独的 `round`、`lens`。
 
 主推款、其他子体和单独整理投放表都在 06 原文去重后逐款、逐级统计。**单个实际等级超过 350 条关键词**，对该级再做一轮[投放词合并](references/grading.md#超量等级的投放词合并)。每组最多两条原词，合成词重新定级归页，不再参与配对。只改用户指定的范围，350 不作数量上限。
 

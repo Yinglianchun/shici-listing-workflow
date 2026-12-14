@@ -12,7 +12,7 @@
 | 镜框、镜片主体 | 材质、颜色、结构和重量各自计数。`metal full frame`、`gold full frame`、`gold frame grey lenses` 各 2 项。部件名不单算。`gradient grey lens`、`14cm arm length`、`titanium metal frame` 各 1 项。 |
 | 附属部件 | 鼻托或铰链的调节、材质、加固合为完整规格。`adjustable silicone nose pads`、`functional nose pads`、`reinforced metal hinges` 各 1 项。不同部件、独立颜色另计。 |
 | 人群与适配 | `for women with wide faces` 在核心外计 2 项，女性已在核心内只计脸型。区分心形脸和心形框、套戴与自带度数。`fit over prescription glasses` 整体 1 项。 |
-| 框型与风格 | `oval cat eye`、`90s retro`、`y2k trendy` 各 2 项。cat-eye 与 cat eye 等价。`Y2K fashionable metal sunglasses for women` 用女性后置核心计 3 级，仅用 sunglasses 计 4 级。 |
+| 框型与风格 | `oval cat eye`、`90s retro`、`y2k trendy` 各 2 项。cat-eye 与 cat eye 等价。`Y2K fashionable metal sunglasses for women` 用女性后置核心计 3 级。 |
 | 功能与否定 | 同句同一防护的 UV400 与 UV protection 合计 1 项，优先写 UV400。在不同表达中分别出现时各计 1 项并保留原文。non-polarized、anti-glare、non-slip 与各自空格写法等价，保留否定。 |
 | 护理与配件 | `How do I clean these sunglasses?` 仅问清洁方向，0 级。`hand wash with mild soap` 是同一护理动作和介质，计 1 项，另有 storage pouch 再加 1。 |
 | 场景与用途 | beach vacation、outdoor activities like hiking、a good Mother’s Day gift 各 1 项。fishing 与 golf 分计。穿搭、派对、社交、拍照和购物同样按实际用途判断。 |
@@ -38,6 +38,8 @@
 5. 按最终等级更新汇总、派生页和广告交接。全表整理时，归页后新超过 350 条的等级也检查一轮，已合成的词只计数、不再合并。单独点名某级时只处理该级及其去向。核对每组最多两个代表 ID，组间无重复。记录各级合并前后数量，超过 350 条也不凑数删词。
 
 ## 生成与终检
+
+写表前查所有等级的关键词、完整问句和合成词。女性与太阳镜隔词出现时，也按[女款核心规则](core-terms.md#完整核心匹配)复核。若 C 列仍为裸品类或 D 列仍单列女性，回查是否漏匹配。重选核心后逐项核对剩余属性，更新 B、C、D、归页和汇总，不能直接统一减一级。
 
 1. **问句先看原长。** 清洗前按代表原问计字符（含空格和标点）及空白分隔词数，词内连字符不拆。**不超过 80 字符且不超过 10 词**时 A 列只删 `?` 和 `？`，其余词、for、标点和顺序原样保留。超过任一上限才原地缩句，保留全部属性、条件、否定、数字、单位及原词相对顺序，计级的 suitable 必须留下。
 2. **普通关键词和长问 A 列**去无实质标点，分隔符换空格。保留词内连字符（破折号可规范为 `-`）、小数和必要的单位、范围符号，先辨明千位分隔及数字含义。否定缩写先展开，不能把 can't 变成 can。
