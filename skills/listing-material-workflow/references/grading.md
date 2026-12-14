@@ -26,7 +26,16 @@
 - **可以合并**相对核心位置不变，差异仅为属性内部无损换序（adjustable silicone 与 silicone adjustable）、等价词形、单复数、所有格、词内连字符与空格，或不影响语义的介词增减。`with` 与 `without` 有别。仅人群前可省的 for 不同且其余同序时选无 for 的原表达，单条原文照留。
 - **省略部位**仅在上下文唯一确定且其他条件相同时合并，优先保留明确部位的原文。gradient 唯一指镜片时可与 gradient lenses 合并，部位有歧义或增加 smoke 等颜色则分留。
 - **已确认等价核心**的裸词可并，长尾仍逐项比较。`vintage sunglasses for women` 与 `vintage sunglasses womens` 可并，`sunglasses women vintage` 另留。`sunglasses men` 与 `mens sunglasses`、`sunglasses` 与 `sun glasses` 各自独立。
-- 选一条完整原文作代表，不拼接或改写。变体、来源和合并映射存步骤备份，全部适用原问供 07 使用。点击、订单、周搜量及实际竞价各归原词，按[原词报表口径](applicability-and-advertising.md#广告搜索词报表的三种用途)统计。
+- 原文判重只选一条完整原文作代表，不拼接或改写。变体、来源和合并映射存步骤备份，全部适用原问供 07 使用。点击、订单、周搜量及实际竞价各归原词，按[原词报表口径](applicability-and-advertising.md#广告搜索词报表的三种用途)统计。
+
+## 超量等级的投放词合并
+
+1. 原文定级并完成全局去重后，按站点、子体及 B 列实际等级统计可投关键词代表。合页按实际等级拆算，1级+ 的可投词只计一次。问句、否定词和派生页不计。**单级 > 350 条**时复核该级全部关键词，恰好 350 条不自动触发。用户点名重整时直接做指定等级。复用已合并表时从原词映射核对，避免重复拼接。
+2. **每组最多两条原词，每条只用一次，合成词不再参与配对。** 同级、同核心、同投放范围内逐对核对，优先选意图最接近、场景重叠最多的两条。长串 `for …` 只用于找候选，可形成多组独立配对，落单或不合适的照留。保持属性相对核心的位置和修饰对象，不捆绑不同人群、部件、规格、肯否条件或需独立测试的用途。精准承接、否定和问句沿用原文规则。
+   共用部分写一次，按自然搜索表达选词，可直接保留已涵盖双方含义的原词，或把紧密相关的词写成一个短语。只有确实并列时才用 `and`，不用删掉连词的方式堆场景。例如 `aviator sunglasses for summer with metal frame` 与 `aviator sunglasses for vacation with metal frame` 可写成 `aviator sunglasses with metal frame for summer vacations`，金属框和暑假出行共 2 项。
+3. **合并后按完整新表达重新选核心、拆属性、定级和归页。** 例如两条 2 级词 `aviator sunglasses for casual outings everyday wear` 和 `aviator sunglasses for casual wear and travel` 合成 `aviator sunglasses for casual outings everyday wear and travel`，核心为 `aviator sunglasses`，属性为 `casual outings + everyday wear + travel`，移入 3 级。仅消除重复、未增加独立属性时不升档。按实际项数判断，不能固定加一级。
+4. A 写最终投放词，B、C、D 分别写重算的属性数、核心和属性拆分，E 分行保留完整来源原文。移除被替代的投放行。目标页已有同一投放词时合入来源，只计一次。保存来源 ID、原词、原等级与最终词及等级的映射，不转移业绩。复核 80 字符及 10 词上限、跨页重复、否定冲突和来源覆盖，无法保全意图则分留。
+5. 按最终等级更新汇总、派生页和广告交接。全表整理时，归页后新超过 350 条的等级也检查一轮，已合成的词只计数、不再合并。单独点名某级时只处理该级及其去向。核对每组最多两个代表 ID，组间无重复。记录各级合并前后数量，超过 350 条也不凑数删词。
 
 ## 生成与终检
 
