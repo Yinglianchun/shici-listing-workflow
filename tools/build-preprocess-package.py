@@ -15,7 +15,7 @@ with ZipFile(target,'w',ZIP_DEFLATED) as z:
     for name in modules:
         z.write(ROOT/name,'拾词预处理/'+name)
     for p in (ROOT/'skills/listing-material-workflow').rglob('*'):
-        if p.is_file() and (p.suffix in ('.md','.xlsx','.yaml') or (p.suffix=='.txt' and 'scripts' in p.relative_to(ROOT/'skills/listing-material-workflow').parts)):
+        if p.is_file() and (p.suffix in ('.md','.xlsx','.yaml') or (p.suffix in ('.txt','.py') and 'scripts' in p.relative_to(ROOT/'skills/listing-material-workflow').parts)):
             z.write(p,'拾词预处理/skills/listing-material-workflow/'+p.relative_to(ROOT/'skills/listing-material-workflow').as_posix())
     for name in ['python.exe','pythonw.exe','python313.dll','python3.dll','vcruntime140.dll','vcruntime140_1.dll','LICENSE.txt']:
         z.write(PYTHON/name,'拾词预处理/runtime/'+name)
@@ -36,7 +36,7 @@ with ZipFile(target,'w',ZIP_DEFLATED) as z:
 程序不会调用生成式LLM，不会做本品适用性、语义去重、分级或写QA。关闭窗口会停止本次任务，已经完成的文件仍保留。
 结果在程序目录的工作区/ASIN_日期_预处理。过程表格保存基础去重及可选排序，相似组不是重复结论；原始CSV与完整JSON保留。
 项目内“最终输出”预放四份空模板，供AI按Skill填写。“步骤备份”按内部步骤保存过程数据和表格副本，结项后保留，可单独整夹清理。复制“接下来怎么做.txt”的提示词，把项目交给能读写文件的AI；网页版AI需要上传相应文件，本机路径本身不能被网页AI读取。
-AI按四块继续：本品资料、投放分级词句、QA与A+、描述素材。每块先读取已有资料，有缺项才在聊天中生成补充表单，齐全时直接提示发“1”。确认结果写回本品资料表。先补00本品分析；未做02时先补比较候选，再做03本品适用性、04高重合比较，不能跳过适用性。04仅标完整包含或等价候选，06让agent按匹配处理：0/1级精准否定保留实际出现且应挡的不同词序；2级及以上广泛投放只合并同级、同范围且原句含义等价的词句。等价长短问优先留短问。分级后用加号重写Modifiers。原文及数据留档。块内顺序执行，完成后停在下一块的材料确认；最终只交四份Excel，不另写续做日志。
+AI按Skill确定交付范围。范围不明时开始前一次选择仅分级投放表、常规整理或全套整理。已明确范围直接连续执行，集中补问实际缺项。确认结果写回本品资料表。先补00本品分析；未做02时先补比较候选，再做03本品适用性、04高重合比较，不能跳过适用性。04仅标完整包含或等价候选，06让agent按匹配处理：0/1级精准否定保留实际出现且应挡的不同词序；2级及以上广泛投放只合并同级、同范围且原句含义等价的词句。等价长短问优先留短问。分级后用加号重写Modifiers。原文及数据留档。按所选范围交付。全套四份素材表定稿后生成第五份SP批量广告表。
 工作区/embedding-cache.sqlite3为本机向量缓存；分享程序请使用原始干净压缩包，避免把自己的工作区一起发出。
 '''.encode('utf-8'))
 with ZipFile(target) as z:

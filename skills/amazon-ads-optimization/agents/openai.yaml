@@ -1,0 +1,4 @@
+interface:
+  display_name: "亚马逊广告投后优化"
+  short_description: "按组合优化已有广告，筛选调价、否定和归档候选，逐项核验执行结果"
+  default_prompt: "使用 $amazon-ads-optimization 复核指定组合的历史订单和近七天表现，列出调价、否定、保护和观察清单，先只做预览。"

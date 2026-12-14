@@ -14,7 +14,7 @@
 ## 亚马逊批量广告表
 
 
-四份素材表定稿后直接生成，无需再发“1”。以已复核的投放表和确认参数组织 JSON，放在「步骤备份/」，然后执行：
+全套整理的四份素材表定稿后直接生成。单独要求批量广告表时复用已定稿的投放表。以已复核的投放表和确认参数组织 JSON，放在「步骤备份/」，然后执行：
 
 ```powershell
 python "<Skill目录>/scripts/build_amazon_bulksheet.py" --plan "<步骤备份>/sp-plan.json" --output "<最终输出>/ASIN_YYYY-MM-DD_亚马逊SP批量广告.xlsx"
