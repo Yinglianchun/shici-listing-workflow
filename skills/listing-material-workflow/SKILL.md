@@ -21,6 +21,8 @@ description: 词海广告整理、主推款全量词海、八面马 CSV 分级�
 
 ### 各档执行与验收
 
+三档在 06 交付分级表时都附上[漏斗广告候选词](references/targeting-workbook.md#漏斗广告候选词)页。按已有资料标出核心词、承接长尾词和精准覆盖情况，独立于词海投放与否定清单。用户明确要选词冲排名、稳排名或制定漏斗方案时，转交[漏斗广告](../amazon-ads-funnel/SKILL.md)。
+
 三档都在 06 整理词海时完成[问句投放长度复核](references/grading.md#问句投放长度复核)。主推款、其他子体及复用旧表均逐页检查。E 列保留完整原问，A、F 两列的可投表达分别满足 **最多 10 词且最多 80 字符**，交付分级表前处理超限项。
 
 眼镜产品的 00、05 直接纳入[跨产品已确认核心](references/core-terms.md#跨产品已确认核心)，无需逐款确认。女款太阳镜的 `sunglasses women` 和 `women sunglasses` 都是核心，允许中间插入属性，单复数、所有格及不改变意思的 `for` 不影响计级。按[完整核心匹配](references/core-terms.md#完整核心匹配)复核关键词、问句和合成词。整理或复用否定清单时，按[词组否定规则](references/applicability-and-advertising.md#词组否定)排除单独的 `round`、`lens`。

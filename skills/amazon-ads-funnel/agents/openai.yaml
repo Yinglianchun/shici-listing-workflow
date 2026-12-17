@@ -1,0 +1,4 @@
+interface:
+  display_name: "亚马逊漏斗广告"
+  short_description: "从长尾词测试到核心词冲自然排名，制定精准投放、稳排名和退出方案"
+  default_prompt: "使用 $amazon-ads-funnel 从分级表和搜索词中筛选目标核心词及承接长尾，制定分阶段投放方案，列出预算、复查和退出条件。"
