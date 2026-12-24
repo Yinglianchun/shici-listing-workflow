@@ -25,6 +25,7 @@
 | 找定投 ASIN、按图挑竞品、找同色竞品、子体找竞品并分析、反查指定竞品、精选竞品投放词 | [竞品定投与反查](skills/amazon-competitor-targeting/SKILL.md) |
 | 广告复盘、看看最近的广告、看看某 SKU 的广告情况、最近七天搜索词、更新竞品流量词、判断补词或泛词分流 | [广告复盘](skills/amazon-ads-review/SKILL.md)。复盘中「直接补」按本轮去重后实际新增活动总数分流，1～20 条用优麦云直接创建，超过 20 条生成 5 份 XLSX，由用户上传 |
 | 按分级表做新建投放方案、照表开广告、按等级建词海广告、一词一活动、配置新广告的竞价预算和否定词 | [词海广告创建](skills/amazon-ads-word-sea/SKILL.md)，只要方案就交方案。常规开词海广告时优麦云仅用于只读查询组合 ID，生成 5 份 XLSX，由用户上传 |
+| 制作或核验 SP 原生批量表、已有广告批量更新表、ASIN 商品定向表、解读上传回执或修复失败行 | [词海广告创建与批量表](skills/amazon-ads-word-sea/SKILL.md#原生批量表与回执)。按已确认清单制表，由用户上传。选竞品和评估调价仍走各自入口 |
 | 整理已开好的词海广告、优化在投组合、调价、核查已有否定覆盖、暂停或归档评估、核验上次调整 | [广告投后优化](skills/amazon-ads-optimization/SKILL.md)，先列清单，按已授权范围执行 |
 | 点名「Sif Listing 流量增长重构」或明确要求按 Sif 官方流程做 Listing 改版 | Sif 官方 Skill `sif-listing-growth-reconstruction` |
 | 点名「Sif 关键词流量争夺计划」，或要求按周期制定关键词增长计划、分配守词和测词预算 | Sif 官方 Skill `sif-keyword-traffic-capture` |

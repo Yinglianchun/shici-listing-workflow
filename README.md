@@ -7,6 +7,6 @@
 
 按本轮需求交付。范围不明时，开工前一次选定仅分级投放表、常规整理或全套整理。已有明确范围直接连续执行。按[五步流程](skills/listing-material-workflow/references/stages.md)核实产品属性、确定广告投放词、按词库写 Listing、逐词核对文案覆盖，全套最后交付 SP 批量广告表。原始输入和预处理接手材料保留。资料、当前子体、本次投放与文案可用性分别判断。
 
-[Listing 素材整理 Skill](skills/listing-material-workflow/SKILL.md)负责四表整理，[词海广告创建 Skill](skills/amazon-ads-word-sea/SKILL.md)接手已复核的投放分级表。操作见本地工作台使用说明.md。预处理程序只做机械整理，agent不运行本地语义工作流代跑。
+[Listing 素材整理 Skill](skills/listing-material-workflow/SKILL.md)负责四表整理，[词海广告创建 Skill](skills/amazon-ads-word-sea/SKILL.md)接手已复核的投放分级表，也统一处理 [SP 批量更新、ASIN 定向制表与上传回执](skills/amazon-ads-word-sea/SKILL.md#原生批量表与回执)。操作见本地工作台使用说明.md。预处理程序只做机械整理，agent不运行本地语义工作流代跑。
 
 [广告搜索词复盘 Skill](skills/amazon-ads-review/SKILL.md)对照本品搜索词、Sif竞品流量与已有词海，判断补词、精准承接或泛词分流；[竞品筛选 Skill](skills/amazon-competitor-targeting/SKILL.md)负责商品定投ASIN筛选及竞品反查选词。[广告投后优化 Skill](skills/amazon-ads-optimization/SKILL.md)负责已开广告的调价、否定、归档与核验。「词海广告整理」按所选范围交付。各任务入口见 [AGENTS.md](AGENTS.md)。
