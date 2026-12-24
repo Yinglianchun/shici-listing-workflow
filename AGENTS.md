@@ -5,13 +5,7 @@
 
 按本轮明确的交付物和上下文选入口，缺前置结果才补做。
 
-新品项目由 [新品 Listing](skills/amazon-new-product-listing/SKILL.md) 统筹，专项规则从对应 Skill 直接读取，完成专项后按原清单续做。新品只点名单项时按指定范围交付。只做图片分类、仅做词海或复盘已有广告时，仍走对应专项。
-
-新品按[验收清单](skills/amazon-new-product-listing/references/acceptance.md)逐子体检查。
-
-1. 先核真实属性，再确定取词范围、原词去向和写前词库版本，之后才写文案。主推未定且影响选词时，先核图和研究竞品。暂不做词海仍要定文案选词，不扩做广告表。
-2. 从同版清单逐词核对终稿，整页与长描述分开。自然表达须有实际位置、原文片段和语义依据，未命中不能默认算覆盖。按[统一口径](skills/listing-material-workflow/references/coverage.md)报告缺口。
-3. 重开文件逐项核对约定成果和版本，给出各项位置、状态与缺项。缺项不能报整套完成。涉及广告表时，最后按已复核的同版投放清单制表。
+新品项目及续做由[新品 Listing](skills/amazon-new-product-listing/SKILL.md#范围与进度)统筹。明确指定的交付、来源和跳过项优先于默认套餐。调用专项时只传本轮子任务，返回后按[验收清单](skills/amazon-new-product-listing/references/acceptance.md)逐款续做。独立图片分类、仅做词海整理、已有广告复盘走各自专项。新品建词仍由新品入口统筹，只有明确选用下列整理档位才套用对应成果。
 
 **「词海广告整理」「整理一下词海广告」走 [Listing 素材整理](skills/listing-material-workflow/SKILL.md#开始前确认交付范围)**。交付范围不明时，开工前只问一次，同批商品一起选，等用户回复数字或直接说明需求。
 
