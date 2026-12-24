@@ -19,6 +19,10 @@ class HandoffTests(unittest.TestCase):
                 self.assertIn(guide.as_posix(),prompt)
                 self.assertTrue((folder/guide).is_file())
                 self.assertNotIn('分号连接',prompt)
+                if mode=='four-workbooks':
+                    self.assertTrue((folder/guide.parent/'coverage.md').is_file())
+                    self.assertLess(prompt.index('确定投放词'),prompt.index('写 Listing'))
+                    self.assertLess(prompt.index('逐词核对'),prompt.index('SP 批量广告表'))
 
     def test_single_report_handoff_does_not_request_old_outputs_or_fixed_topics(self):
         with tempfile.TemporaryDirectory() as directory:

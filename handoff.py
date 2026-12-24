@@ -145,7 +145,7 @@ def write_four_handoff(folder,cfg):
         '读取product.json、input中的原始材料和已有工作簿。根据已完成的实际内容接续，保留人工修改。',
         DESCRIPTION_GUIDE,
         '已有素材工作簿位置：'+'、'.join(outputs),
-        '输出按对应模板填写，完整流程四表定稿后随交亚马逊SP批量广告表。'
+        '按使用的Skill/listing-material-workflow/references/stages.md 接续。00 核实属性，06 确定投放词后再写 Listing，按 references/coverage.md 逐词核对文案覆盖。全套整理核对完成后再交 SP 批量广告表。'
     ]
     prompt='\n\n'.join(lines)+'\n';target=named_file(folder,'接下来怎么做.txt');target.write_text(prompt,encoding='utf-8')
     return {'folder':str(folder),'file':target.name,'completed':completed,'next_stage':next_stage if next_stage<=9 else None,'prompt':prompt}
