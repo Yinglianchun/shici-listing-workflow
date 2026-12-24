@@ -5,6 +5,14 @@
 
 按本轮明确的交付物和上下文选入口，缺前置结果才补做。
 
+新品项目由 [新品 Listing](skills/amazon-new-product-listing/SKILL.md) 统筹，专项规则从对应 Skill 直接读取，完成专项后按原清单续做。新品只点名单项时按指定范围交付。只做图片分类、仅做词海或复盘已有广告时，仍走对应专项。
+
+新品按[验收清单](skills/amazon-new-product-listing/references/acceptance.md)逐子体检查。
+
+1. 先核真实属性，再确定取词范围、原词去向和写前词库版本，之后才写文案。主推未定且影响选词时，先核图和研究竞品。暂不做词海仍要定文案选词，不扩做广告表。
+2. 从同版清单逐词核对终稿，整页与长描述分开。自然表达须有实际位置、原文片段和语义依据，未命中不能默认算覆盖。按[统一口径](skills/listing-material-workflow/references/coverage.md)报告缺口。
+3. 重开文件逐项核对约定成果和版本，给出各项位置、状态与缺项。缺项不能报整套完成。涉及广告表时，最后按已复核的同版投放清单制表。
+
 **「词海广告整理」「整理一下词海广告」走 [Listing 素材整理](skills/listing-material-workflow/SKILL.md#开始前确认交付范围)**。交付范围不明时，开工前只问一次，同批商品一起选，等用户回复数字或直接说明需求。
 
 1. **仅分级投放表**。核对产品资料，整理关键词、问句、分级和否定词。
@@ -19,6 +27,7 @@
 
 | 常见说法 | 执行入口 |
 |---|---|
+| 上新品、新品 Listing 和商品详情、新品文案、新品关键词搭建、按 87247E 方法做新品、续做同一新品 | [新品 Listing 撰写与投放词库搭建](skills/amazon-new-product-listing/SKILL.md)，先定词再写稿，按本轮范围验收 |
 | 主推款词海整理、主推款全量拓词、主打款全量入池、用这份八面马 CSV 给主推款做分级表 | [Listing · 主推款词海](skills/listing-material-workflow/SKILL.md#主推款词海) |
 | 非主推款子体投放整理、其他子体也做一下、按子体词海的方法做剩下的款、沿用主推款词池给其他配色补词和问句、每个子体单独出投放表（已知均为非主推款） | [Listing · 非主推款子体词海](skills/listing-material-workflow/SKILL.md#非主推款子体词海) |
 | Listing 改版、改标题或五点、分词分级、语义去重、做 QA／A+／长描述或整套四表 | [Listing 素材整理](skills/listing-material-workflow/SKILL.md) |
