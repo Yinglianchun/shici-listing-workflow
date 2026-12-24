@@ -31,6 +31,8 @@ description: 亚马逊新品项目总入口。上新品、新品 Listing 与商�
 
 ## 第二步　建立并确定本轮词库
 
+按[批量查询前筛选](../amazon-competitor-targeting/SKILL.md#批量查询前筛选)先核图再反查，先筛词再查量。全量留档与付费补查分别对账。
+
 在本轮允许的来源内，按[新品选词与来源对账](references/keyword-to-ads.md)查同款、同色、同功能、同套装的需求，逐条保留原词、问句、数据及去向。复用[竞品筛选与反查](../amazon-competitor-targeting/SKILL.md)，按[新品模板](references/delivery-templates.md)记录精准候选、储备、场景待核、缺失词和选词依据。只复用专项的事实、适用性与去重规则，不启动词海制表。分清主推、其他子体、词海和精准冲排名的职责。
 
 **写稿前检查**。每个目标子体须有可追溯的选词清单和版本。先保存[写前快照](../listing-material-workflow/references/coverage.md#终稿证据与清单对账)，缺关键事实或来源只暂缓受影响的词与字段。正式投放用正向投放 ID，纯文案用选词 ID。按[写前定词](../listing-material-workflow/references/coverage.md#写前定词)记录词的意图、优先级和预期位置。已明确范围就连续执行。尚未定词时先补选词依据，不先写完 Listing 再从成稿倒推词库。已有初稿同样要按本轮清单重新核验。
