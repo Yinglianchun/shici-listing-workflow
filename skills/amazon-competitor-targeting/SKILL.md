@@ -34,7 +34,7 @@ description: 找定投 ASIN、按图挑同色或相似竞品、反查指定竞�
 ## 子体竞品分析后整理投放表和长描述
 
 复用本款事实、竞品反查原词和已有阶段结果，按 [Listing 的主推款或其他子体入口](../listing-material-workflow/SKILL.md)补齐缺失的 01—06。竞品原词与本品出单词、拓词和问句一起核验、分级、去重与归页，正式表不按竞品精选数量截断。每款交付「投放分级关键词与问句.xlsx」。
-用本款已确认事实、实际 2～4 级合格词句和已有 QA/A+ 的排重结果，按[08—09](../listing-material-workflow/references/description.md)同轮交付长描述，沿用项目格式。筛选与反查依据存步骤备份。未另要求方案或创建时到此结束。
+将本款事实、已核实的竞品候选和分级结果交给 [Listing 长描述](../listing-material-workflow/references/description.md)，按该页规则同轮交付长描述，沿用项目格式。筛选与反查依据存步骤备份。未另要求方案或创建时到此结束。
 
 ## 交付与开广告
 

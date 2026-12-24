@@ -83,6 +83,18 @@ class MasterWorkbookTests(unittest.TestCase):
             self.assertEqual(tabs['词组否定']['rows'][0][-1],'已确认')
             self.assertEqual(len(tabs['否定方向建议']['rows']),3)
 
+    def test_word_keeps_description_paragraphs_and_count(self):
+        with tempfile.TemporaryDirectory() as d:
+            path=Path(d)/'description.docx'
+            parts=['Gold & gray.', 'Gradient lenses.', 'Adjustable pads.', 'A wide fit.']
+            text='\n\n'.join(parts)
+            export_description(text,path,'OWN',len(text))
+            with ZipFile(path) as z:
+                root=ET.fromstring(z.read('word/document.xml'))
+                paragraphs=[''.join(p.itertext()) for p in root.findall('{*}body/{*}p')]
+                self.assertEqual(paragraphs[2:],parts)
+                self.assertEqual(paragraphs[1],f'{len(text)} / {len(text)} characters')
+
     def test_word_has_intact_description_in_a_single_body_paragraph(self):
         with tempfile.TemporaryDirectory() as d:
             path=Path(d)/'description.docx';text='yellow lenses; metal frame & UV400'

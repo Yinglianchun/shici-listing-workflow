@@ -7,6 +7,7 @@ from naming import named_file
 
 LEGACY_NAMES=['导入与基础去重','属性分级','独立QA选题','语义关系整理','本品适用性筛选','归并与短语清洗','合并前本品自查','前缀合并与广告词','描述组合与导出']
 LEGACY_INPUTS={1:[],2:[1],3:[1,2],4:[1],5:[1],6:[1,2,3,4,5],7:[6],8:[7],9:[8]}
+DESCRIPTION_GUIDE='涉及长描述时，读取使用的Skill/listing-material-workflow/references/description.md，按该页选材、成稿和核验。程序汇总的词句仅供选材。'
 LEGACY_TASKS={
 1:'导入input中的CSV，保留全部来源与原文，做基础规范化去重；不做语义合并。',
 2:'分别给关键词和完整问句重新计算独立限定数，按等级分Sheet。清洁等提问方向单列，不加等级；钓鱼与高尔夫分别算两个限定。',
@@ -16,7 +17,7 @@ LEGACY_TASKS={
 6:'结合关系与适用性结果归并同义素材，保留新词和独有条件；保留完整问句并另列清洗短语，关键词、问句和短语按等级分Sheet。此时不要拼成整段。',
 7:'重新独立对照最新本品完整详情，逐条核对分好级的完整原文及清洗表达，尤其检查丢失条件与混入的竞品功能；不能照抄05结论。',
 8:'只使用07通过及人工确认可用的素材，按完整单词边界合并高度重合前缀；广告关键词另存完整独立的一词一行CSV，不能只保留后缀。0级、1级关键词和问句标建议否定，但不影响QA与描述用途；另存完整否定候选（低等级可用素材及明确不符关键词），附原因和依据，匹配方式待选择。待确认不自动转否定，不拆成宽泛单词，不自动操作广告账户。',
-9:'按现有素材自然组合描述，不凑字数、不截断单条；用分号连接成一段，不含内容换行；描述稿列宽和显示高度自适应；另存采用明细和TXT，记录实际字符数。'}
+9:'另存采用明细和TXT，记录实际字符数。'}
 
 
 STAGE_NAMES=['导入与基础去重','相似素材排序分组','本品适用性筛选','高重合素材去重','方向分类与属性分级','独立QA选题与回答','短语清洗与本品复核','前缀整理与广告词','描述组合与导出']
@@ -55,7 +56,7 @@ def write_handoff(folder):
             6:'读取01完整原问与03删除映射，结合04适用性及05方向；从实际方向中选约10条主QA，每方向一个问题，另留备选；清洁可独立成类。主QA英文尽量240—250字符，A+另选2—3条尽量480—500字符，分别不得超过250/500，中文译文另列。依据不足可以短些，不造内容凑数。输出独立QA与A+问答.xlsx，含主QA、备选QA、备选原问及少量A+，原文与关联保留。',
             7:'所有问句素材统一提炼关键表达填Keyword，不按80字符分档；去提问外壳，保留核心、属性、用途、否定、数值、条件和必要的for/with/fit over等关系，不一律删介词。完整原问另列，QA正式问题不改。再对照本品，排除不可用表达，更新等级页；不另出复核表。已有广告关键词保持完整。',
             8:'更新总表广告和否定候选：0/1级为精准否定候选；固定词组单列已确认，模型建议另标。待确认不自动转否定，small、polarized依本品与已确认子体判断。完整广告词保留，共同前缀仅压缩描述，不另交CSV。',
-            9:'用最终可用的清洗短语组合描述，分号连接一段，不凑字数、不截断完整素材，遵守本次字符上限。总表记录长度，另存真实Word，最终交素材总表Excel、独立QA问答Excel和Word描述素材三个文件，过程文件保留。'}
+            9:'总表记录长度，另存真实Word，最终交素材总表Excel、独立QA问答Excel和Word描述素材三个文件，过程文件保留。'}
     completed=[]
     for i,step in enumerate(status['steps'],1):
         if step['state']!='done':break
@@ -97,6 +98,7 @@ def write_handoff(folder):
         lines.append(f'适用性Excel只列可用代表，未列出的内容不等于已丢失。读取{app_file.name}的状态及原因、{dedup_file.name}的保留映射，再读stage1.json完整原文；待确认问句仍可选QA，但不得编写肯定答案，待确认素材不进入正式广告和描述。')
     done_files=list(dict.fromkeys(s['file'] for s in status['steps'] if s['state']=='done' and s.get('file')))
     lines.append('已完成：'+('、'.join(done_files) if done_files else '暂无完整阶段；原始CSV已保存在input。'))
+    if next_stage>=9:lines.append(DESCRIPTION_GUIDE)
     if next_stage<=9:
         lines.append(f'下一步只做 {next_stage:02d} {names[next_stage-1]}，完成后先停下。')
         dependencies=inputs[next_stage]
@@ -109,11 +111,11 @@ def write_handoff(folder):
         lines.append('具体任务：'+tasks[next_stage])
         if single:lines.append('本项目采用总表模式：使用assets/素材总表空模板.xlsx的分表和列结构，每完成一个阶段就回填同一份总表，不新建阶段Excel。A列Keyword按本项目清洗规则生成，完整原问另列，旧等级与Evidence只作来源记录，不作为去重/分级依据。QA方向按这批原问归纳，清洁可独立成类；0/1级为精准否定候选，词组否定按本品与子体提出，不照搬其他款的small或polarized。')
         if single and next_stage>=6:lines.append(f'独立QA表：人工续做/表格/{Path(qa_file).name}；使用assets/QA与A+问答空模板.xlsx，主QA目标10条加备选和2—3条A+。不把QA重复塞回素材总表。')
-        if next_stage==9:lines.append(f'本次描述字符上限：{cfg["max_characters"]}，不是要凑满的目标。')
+        if next_stage==9:lines.append(f'本项目配置的描述字符上限为 {cfg["max_characters"]}。')
         output_name=named_file(folder,'素材总表.xlsx' if single else f'{next_stage:02d}_{names[next_stage-1]}.xlsx').name
         lines.append(f'将真实Excel保存到本项目文件夹的“人工续做/表格/{output_name}”，保留程序原产物。' if single else f'将真实Excel保存到本项目文件夹的“人工续做/表格/{output_name}”，辅助CSV/TXT放在人工续做目录，保留程序原产物。')
         lines.append('每阶段实际更新保存同一份Excel，保留模板分表、标题和表头位置，不冻结；正文14或28，保留完整原问与来源。' if single else '每阶段必须实际保存Excel：第1行直接表头，不冻结，表头行高16.5、正文默认14，需要两行时28，按随附模板使用蓝底白字表头、宋体正文、灰白隔行和紧凑列宽；保留原文ID和来源。')
-        if single and next_stage==9:lines.append(f'将分号连接的描述整理成真实Word：人工续做/{description_file}，9000按英文字符上限处理，不强行填满。最终交素材总表Excel、独立QA问答Excel和Word三个文件，过程JSON留在项目内。')
+        if single and next_stage==9:lines.append(f'Word 文件保存到人工续做/{description_file}。')
         lines.append('完成后更新“人工续做/续做记录.md”：本次完成阶段、产物路径、待补问题、下一阶段、先读哪些文件，并给出下一步可复制提示词。后续优先使用人工续做里的新产物，不重复旧阶段。')
     else:
         lines.append(f'程序阶段已完成。最终交付：{product_file}、{qa_file}、{description_file}；如需人工修改，在人工续做目录继续更新三个文件，过程文件保留。' if single else f'00—09程序阶段已完成。接下来核对07自查、{ad_file}和{description_file}；需要人工修改时另存“人工续做”，保留来源与修改理由，不自动发布。')
@@ -141,6 +143,7 @@ def write_four_handoff(folder,cfg):
         f'项目位置：{folder}',
         '按使用的Skill/listing-material-workflow/SKILL.md选择本轮动作。先检查已有结果，缺什么先走对应前置步骤。',
         '读取product.json、input中的原始材料和已有工作簿。根据已完成的实际内容接续，保留人工修改。',
+        DESCRIPTION_GUIDE,
         '已有素材工作簿位置：'+'、'.join(outputs),
         '输出按对应模板填写，完整流程四表定稿后随交亚马逊SP批量广告表。'
     ]

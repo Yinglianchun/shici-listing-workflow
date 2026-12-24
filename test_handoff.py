@@ -6,6 +6,20 @@ from handoff import write_handoff,STAGE_NAMES,INPUT_STAGES,NEW_STAGE_NAMES
 
 
 class HandoffTests(unittest.TestCase):
+    def test_description_handoffs_use_the_listing_guide(self):
+        guide=Path('使用的Skill/listing-material-workflow/references/description.md')
+        with tempfile.TemporaryDirectory() as directory:
+            folder=Path(directory)
+            steps=[{'state':'done','file':f'{i}.xlsx'} for i in range(8)]
+            (folder/'status.json').write_text(json.dumps({'steps':steps}),encoding='utf-8')
+            for mode in ('four-workbooks','single-workbook','legacy'):
+                cfg={'report_mode':mode,'product':{'asin':'OWN'},'max_characters':2500}
+                (folder/'job.json').write_text(json.dumps(cfg),encoding='utf-8')
+                prompt=write_handoff(folder)['prompt']
+                self.assertIn(guide.as_posix(),prompt)
+                self.assertTrue((folder/guide).is_file())
+                self.assertNotIn('分号连接',prompt)
+
     def test_single_report_handoff_does_not_request_old_outputs_or_fixed_topics(self):
         with tempfile.TemporaryDirectory() as directory:
             folder=Path(directory)
