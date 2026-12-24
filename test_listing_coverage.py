@@ -96,7 +96,7 @@ class FinalEvidenceTest(unittest.TestCase):
     def test_same_id_wrong_variant_or_draft(self):
         for k in ["sku", "market", "store", "selection", "basis", "scope"]:
             old = self.data["plan"][k]
-            self.data["plan"][k] = "other"
+            self.data["plan"][k] = "整页" if k == "scope" else "other"
             self.assert_pending()
             self.data["plan"][k] = old
         self.data["fields"]["长描述第1段"] += " Updated."
@@ -159,4 +159,65 @@ class FinalEvidenceTest(unittest.TestCase):
                            reason="金色用在鼻梁",
                            proofs={"镜片颜色": {"field": "长描述第1段", "quote": "Gold bridge",
                                             "fact": "A-鼻梁01", "why": "鼻梁为金色"}})
+        self.assert_pending()
+
+    def test_negation_not_rescued_by_another_field(self):
+        self.data.update(fields={"标题": "Non-polarized sunglasses", "五点1": "TAC lenses"})
+        plan = self.data["plan"]
+        plan.update(scope="页面", fields=list(self.data["fields"]),
+                    conditions={"K1": {"偏光": "A-偏光"}})
+        for term in ("polarized", "polarized sunglasses"):
+            self.data["terms"][0]["term"] = plan["terms"]["K1"] = term
+            self.review.update(revision=check(**self.data)["revision"],
+                               evidence={"标题": "polarized", "五点1": "TAC lenses"},
+                               reason="镜片有偏光字样",
+                               proofs={"偏光": dict(field="标题", quote="polarized",
+                                                  fact="A-偏光", why="镜片功能")})
+            self.assert_pending()
+        self.data["fields"]["标题"] = "Polarized sunglasses"
+        self.review["evidence"]["标题"] = self.review["proofs"]["偏光"]["quote"] = "Polarized"
+        self.review["revision"] = check(**self.data)["revision"]
+        self.assertEqual(check(**self.data)["front_rate"], 1)
+
+    def test_part_color_needs_product_fact_and_supporting_phrase(self):
+        field = "长描述第1段"
+        self.data["terms"][0]["term"] = "gold lenses"
+        plan = self.data["plan"]
+        plan.update(terms={"K1": "gold lenses"}, conditions={"K1": {"镜片颜色": "F1"}})
+        for fact, text, expected in [
+            (None, "Gold lenses", False),
+            ({"part": "镜片", "color": "gold"}, "Gold bridge", False),
+            ({"part": "镜片", "color": "gold"}, "Gold bridge with gray lenses.", False),
+            ({"part": "镜片", "color": "gray"}, "Gold lenses", False),
+            ({"part": "镜片", "color": "gray"}, "Gray lenses", False),
+            ({"part": "鼻梁", "color": "gold"}, "Gold lenses", False),
+            ({"part": "镜片", "color": "gold"}, "The lenses are gold.", True),
+            ({"part": "镜片", "color": "gold"}, "Gold lenses with a gray bridge", True),
+        ]:
+            with self.subTest(fact=fact, text=text):
+                plan["facts"] = {"F1": fact} if fact else {}
+                self.data["fields"][field] = text
+                self.review.update(revision=check(**self.data)["revision"],
+                                   evidence={field: text}, reason="核对了商品颜色",
+                                   proofs={"镜片颜色": dict(field=field, quote=text,
+                                                           fact="F1", why="实拍确认颜色")})
+                result = check(**self.data)
+                self.assertEqual(result["evidence_complete"], expected)
+                self.assertEqual(result["front_rate"], int(expected))
+
+    def test_scope_aliases_and_misplaced_fields(self):
+        for scope, field in [("仅长描述", "标题"), (" 长描述 ", "五点1"),
+                             ("长描述", "长描述标题"), ("后台", "搜索词"),
+                             ("仅后台", "标题"), ("整页", "后台搜索词"),
+                             ("未知范围", "标题")]:
+            with self.subTest(scope=scope, field=field), self.assertRaises(ValueError):
+                self.data["plan"].update(scope=scope, fields=[field])
+                check(**{**self.data, "fields": {field: "gold frame"}})
+
+    def test_valid_description_alias_and_fact_revision(self):
+        plan = self.data["plan"]
+        plan["scope"] = "仅长描述"
+        self.review.update(revision=check(**self.data)["revision"])
+        self.assertTrue(check(**self.data)["evidence_complete"])
+        plan["facts"]["A-框色01"]["color"] = "gray"
         self.assert_pending()

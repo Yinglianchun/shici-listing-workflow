@@ -13,13 +13,16 @@ def literal_pattern(term):
     return re.compile(r"(?<!\w)" + words + r"(?!\w)", re.IGNORECASE)
 
 
+NEGATION = re.compile(r"\b(?:non|not|no|without)[\s‐‑‒–—-]+$", re.I)
+
+
 def positive_literal(pattern, text, quote):
     # Search in the original field so a clipped quote cannot hide a negation.
     for section in re.finditer(re.escape(quote), text):
         for match in pattern.finditer(text, section.start()):
             if match.end() > section.end():
                 break
-            if not re.search(r"\b(?:non|not|no|without)[\s‐‑‒–—-]+$", text[:match.start()], re.I):
+            if not NEGATION.search(text[:match.start()]):
                 return True
     return False
 
@@ -29,7 +32,60 @@ def substantive(text):
         "", "意思相同", "同义", "语义相同")
 
 
-def verified_status(review, fields, backend, pattern, conditions=None):
+# Only count a color that modifies the named part, not two unrelated words.
+PARTS = {"镜片": r"lens(?:es)?", "镜框": r"(?:frame|rim)s?", "鼻梁": r"bridges?",
+         "镜腿": r"(?:temple|arm)s?", "鼻托": r"nose pads?"}
+COLOR = (r"(?:rose gold|light gold|gold(?:en)?|silver|black|white|brown|gr[ae]y|blue|"
+         r"green|pink|purple|red|yellow|orange|clear|amber|bronze|champagne|beige|tortoise)")
+COLOR_PATTERNS = {
+    part: re.compile(
+        rf"\b(?:({COLOR})(?:[- ](?:tinted|metal|finish on (?:its|the)))?[- ]{noun}"
+        rf"|{noun} (?:is|are|in) ({COLOR})|{noun} (?:has|have) a ({COLOR}) finish)\b", re.I)
+    for part, noun in PARTS.items()
+}
+POLARIZED = literal_pattern("polarized")
+
+
+def color_name(value):
+    return value.lower().replace("grey", "gray").replace("golden", "gold")
+
+
+def part_colors(text, excerpt=None):
+    # Match in the full field so clipping cannot drop a negation or shade modifier.
+    spans = [(m.start(), m.end()) for m in re.finditer(re.escape(excerpt), text)] if excerpt else [(0, len(text))]
+    result = set()
+    for part, regex in COLOR_PATTERNS.items():
+        for match in regex.finditer(text):
+            if NEGATION.search(text[:match.start()]):
+                continue
+            if any(start <= match.start() and match.end() <= end for start, end in spans):
+                result.add((part, color_name(next(value for value in match.groups() if value))))
+    return result
+
+
+def check_scope(scope, fields, backend):
+    scope = scope.strip().removeprefix("仅").strip()
+    if any(re.fullmatch(r"(?:后台)?搜索词\d*|后台.*", f) for f in fields):
+        raise ValueError("后台搜索词须放入 backend")
+    if any(not re.fullmatch(r"(?:后台)?搜索词\d*", f) for f in backend):
+        raise ValueError("后台只接受搜索词")
+    if scope in ("页面", "整页", "指定字段", "Listing"):
+        return
+    if scope in ("后台", "后台搜索词", "搜索词"):
+        if fields or not backend:
+            raise ValueError("后台核对不接受前台字段")
+        return
+    patterns = {
+        "长描述": r"长描述(?:第?\d+段?)?", "标题": r"标题|商品名称",
+        "五点": r"五点\d*", "亮点": r"(?:商品)?亮点\d*",
+        "QA": r"QA\d*", "A+": r"A\+(?:模块)?\d*",
+    }
+    if scope not in patterns or backend or any(
+            not re.fullmatch(patterns[scope], f.replace(" ", "")) for f in fields):
+        raise ValueError("请核对范围与页面字段")
+
+
+def verified_status(review, fields, backend, term, pattern, conditions, facts):
     status = review.get("status", "待核")
     if status not in STATUSES:
         raise ValueError(f"未知核对结果 {status}")
@@ -43,11 +99,13 @@ def verified_status(review, fields, backend, pattern, conditions=None):
     if not quotes or any(not quote.strip() or quote not in source.get(field, "")
                          for field, quote in quotes.items()):
         return "待核"
+    required = part_colors(term)
     if conditions is not None:
         # Conditions come from the frozen selection, never from the reviewed draft.
         proofs = review.get("proofs", {})
         if not conditions or set(proofs) != set(conditions):
             return "待核"
+        supported = set()
         for label, proof in proofs.items():
             field = proof.get("field")
             excerpt = proof.get("quote", "")
@@ -55,12 +113,27 @@ def verified_status(review, fields, backend, pattern, conditions=None):
                     or proof.get("fact") != conditions[label]
                     or not substantive(proof.get("why"))):
                 return "待核"
-    if status == "连续原词" and not any(
-            positive_literal(pattern, source[field], quote) for field, quote in quotes.items()):
+            fact = facts.get(conditions[label], {})
+            if "color" in fact or label.endswith(("颜色", "框色", "片色")):
+                part = fact.get("part")
+                claim = (part, color_name(fact.get("color", "")))
+                if (part not in PARTS or any(p in label and p != part for p in PARTS)
+                        or claim not in part_colors(source[field], excerpt)):
+                    return "待核"
+                supported.add(claim)
+        if not required <= supported:
+            return "待核"
+    elif not required <= set().union(*(part_colors(source[f], q) for f, q in quotes.items())):
         return "待核"
-    # A literal that occurs only in a negated phrase cannot be rescued by relabelling it.
-    if status in ("自然表达", "仅后台") and all(pattern.search(q) for q in quotes.values()):
-        if not any(positive_literal(pattern, source[f], q) for f, q in quotes.items()):
+
+    # Check only quotes mentioning the claim. Extra material cannot cancel a negation.
+    claims = [pattern]
+    if positive_literal(POLARIZED, term, term):
+        claims.append(POLARIZED)
+    for claim in claims:
+        mentions = [(source[f], q) for f, q in quotes.items() if claim.search(q)]
+        if (mentions or (claim is pattern and status == "连续原词")) and not any(
+                positive_literal(claim, text, q) for text, q in mentions):
             return "待核"
     return status
 
@@ -91,8 +164,7 @@ def check(terms, fields, version, backend=None, reviews=None, plan=None):
             raise ValueError("与本次核对字段不一致")
         if set(fields) & set(backend) or any(not v.strip() for v in [*fields.values(), *backend.values()]):
             raise ValueError("前后台字段重复或字段缺稿")
-        if plan["scope"] == "长描述" and (backend or any(not f.startswith("长描述") for f in fields)):
-            raise ValueError("长描述只接受本稿段落")
+        check_scope(plan["scope"], fields, backend)
     snapshot = json.dumps([plan, version, fields, backend], sort_keys=True, ensure_ascii=False)
     revision = hashlib.sha256(snapshot.encode()).hexdigest()
     rows = []
@@ -105,8 +177,9 @@ def check(terms, fields, version, backend=None, reviews=None, plan=None):
         review = reviews.get(key, {})
         status = "待核"
         if review.get("version") == version and (plan is None or review.get("revision") == revision):
-            status = verified_status(review, fields, backend, pattern,
-                                     plan["conditions"][key] if plan is not None else None)
+            status = verified_status(review, fields, backend, term, pattern,
+                                     plan["conditions"][key] if plan else None,
+                                     plan.get("facts", {}) if plan else {})
         counts[status] += 1
         rows.append({
             "id": key, "term": term, "status": status,
