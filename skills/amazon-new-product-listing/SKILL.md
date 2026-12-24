@@ -1,6 +1,6 @@
 ---
 name: amazon-new-product-listing
-description: 亚马逊新品项目总入口。上新品、新品 Listing 与商品详情、新品关键词搭建、新品文案、按 87247E 方法做新品，以及新品中途续做均由此统筹。核实子体事实，先定词再写稿，逐词核对并逐项验收，按要求交接广告表。可仅用竞品词或暂不做词海。
+description: 亚马逊新品项目总入口。上新品、新品 Listing 与商品详情、新品关键词搭建、新品文案、按 87247E 方法做新品，以及新品中途续做均由此统筹。核实子体事实，先定词再写稿，逐词核对并逐项验收，按要求交接广告表。默认使用 87247E 精准候选与缺失词表、长描述与关键词覆盖 Markdown。
 ---
 
 # 新品 Listing 撰写与投放词库搭建
@@ -8,6 +8,8 @@ description: 亚马逊新品项目总入口。上新品、新品 Listing 与商�
 本技能负责新品项目从需求确认到最终验收。调用专项规则后回到本页，继续完成剩余交付项。每个站点、子体分别记录进度。用户指定某个环节时只完成该环节和必要前置。
 
 ## 范围与进度
+
+先读[新品交付模板与 87247E 示例](references/delivery-templates.md)。新品不使用词海分词模板。交付选词用精准候选与缺失词 XLSX，交付长描述用正文与逐词覆盖 Markdown。单项只交约定成果。独立词海任务另走 Listing 素材整理。
 
 - 开始先读本页、[验收清单](references/acceptance.md)和已有项目。记下本轮范围、明确跳过项、目标子体、当前阶段、依据版本、未决问题和文件位置。已有 state.json 就续写，单项可在现有底稿记录。交接给其他执行者时保留同一份清单。
 - **新品 Listing 和商品详情**默认含事实、选词依据、标题、适用亮点、五点、独立可复制的长描述、后台搜索词与属性、逐词覆盖核对。**完整新品项目**另含竞品与正式投放词库、QA、A+、图片方案和图文核验。广告上传表限明确要求或已选全套。只说做词海整理且范围不明时，按 [Listing 三档](../listing-material-workflow/SKILL.md#开始前确认交付范围)一次确认，沿用已选范围。
@@ -29,7 +31,7 @@ description: 亚马逊新品项目总入口。上新品、新品 Listing 与商�
 
 ## 第二步　建立并确定本轮词库
 
-在本轮允许的来源内，按[新品选词与来源对账](references/keyword-to-ads.md)查同款、同色、同功能、同套装的需求，逐条保留原词、问句、数据及去向。复用[竞品筛选与反查](../amazon-competitor-targeting/SKILL.md)，正式词库按 [Listing 01—06](../listing-material-workflow/references/stages.md)处理。分清主推、其他子体、词海和精准冲排名的职责。
+在本轮允许的来源内，按[新品选词与来源对账](references/keyword-to-ads.md)查同款、同色、同功能、同套装的需求，逐条保留原词、问句、数据及去向。复用[竞品筛选与反查](../amazon-competitor-targeting/SKILL.md)，按[新品模板](references/delivery-templates.md)记录精准候选、储备、场景待核、缺失词和选词依据。只复用专项的事实、适用性与去重规则，不启动词海制表。分清主推、其他子体、词海和精准冲排名的职责。
 
 **写稿前检查**。每个目标子体须有可追溯的选词清单和版本。先保存[写前快照](../listing-material-workflow/references/coverage.md#终稿证据与清单对账)，缺关键事实或来源只暂缓受影响的词与字段。正式投放用正向投放 ID，纯文案用选词 ID。按[写前定词](../listing-material-workflow/references/coverage.md#写前定词)记录词的意图、优先级和预期位置。已明确范围就连续执行。尚未定词时先补选词依据，不先写完 Listing 再从成稿倒推词库。已有初稿同样要按本轮清单重新核验。
 
@@ -41,7 +43,7 @@ description: 亚马逊新品项目总入口。上新品、新品 Listing 与商�
 |---|---|
 | 商品名称、亮点、五点 | 按[页面规则](../listing-material-workflow/references/product-analysis.md#本品事实与页面改稿)和[五点模块](../listing-material-workflow/references/five-point-copy.md)写，核实用户指定的长度、卖点和产品差异 |
 | QA 与 A+ | 范围内先按[选题与作答](../listing-material-workflow/references/qa.md)执行，区分真实问题、生成问句和编辑归纳。未要求新写时复用已有问答排重 |
-| 长描述 | 写前直接读取[长描述选材与交付](../listing-material-workflow/references/description.md)。单列「长描述」并提供可复制全文及直达位置。检查是否解答关键疑虑，避免多个段落重复穿搭、遗漏关键使用条件 |
+| 长描述 | 写前直接读取[长描述选材与交付](../listing-material-workflow/references/description.md)，按[新品核对表](assets/新品_长描述与关键词覆盖_模板.md)呈现。单列「长描述」并提供可复制全文及直达位置。检查是否解答关键疑虑，避免多个段落重复穿搭、遗漏关键使用条件 |
 | 后台与图片 | 按[后台字段和图文检查](references/product-and-copy.md)核对搜索词、属性、尺寸、颜色和卖点。区分图片方案、现有实拍、待补素材与已完成图片 |
 
 ## 第四步　逐词核对与验收

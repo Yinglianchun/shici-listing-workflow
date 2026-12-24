@@ -5,7 +5,7 @@
 
 按本轮明确的交付物和上下文选入口，缺前置结果才补做。
 
-新品项目及续做由[新品 Listing](skills/amazon-new-product-listing/SKILL.md#范围与进度)统筹。明确指定的交付、来源和跳过项优先于默认套餐。调用专项时只传本轮子任务，返回后按[验收清单](skills/amazon-new-product-listing/references/acceptance.md)逐款续做。独立图片分类、仅做词海整理、已有广告复盘走各自专项。新品建词仍由新品入口统筹，只有明确选用下列整理档位才套用对应成果。
+新品项目及续做由[新品 Listing](skills/amazon-new-product-listing/SKILL.md#范围与进度)统筹。明确指定的交付、来源和跳过项优先于默认套餐。调用专项时只传本轮子任务，返回后按[验收清单](skills/amazon-new-product-listing/references/acceptance.md)逐款续做。独立图片分类、仅做词海整理、已有广告复盘走各自专项。新品建词和长描述用 [87247E 新品模板](skills/amazon-new-product-listing/references/delivery-templates.md)，不套词海分词模板。另点名词海分级表时将该项单独交给 Listing 素材整理。
 
 **「词海广告整理」「整理一下词海广告」走 [Listing 素材整理](skills/listing-material-workflow/SKILL.md#开始前确认交付范围)**。交付范围不明时，开工前只问一次，同批商品一起选，等用户回复数字或直接说明需求。
 

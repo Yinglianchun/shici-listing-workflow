@@ -1,7 +1,7 @@
 interface:
   display_name: 新品 Listing 撰写与关键词搭建
   short_description: 统筹新品事实、竞品选词、Listing 写作、逐词覆盖和交付验收
-  default_prompt: 使用 $amazon-new-product-listing，为我的新品按真实属性搭建广告投放词库，再撰写 Listing 并逐项核对覆盖证据和交付清单。
+  default_prompt: 使用 $amazon-new-product-listing，按 87247E 模板为新品核实属性、整理精准候选与缺失词，再撰写 Listing 并逐项核对长描述和关键词覆盖。
   icon_small: assets/icon.svg
   icon_large: assets/icon.svg
 policy:
