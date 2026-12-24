@@ -1,0 +1,14 @@
+interface:
+  display_name: 亚马逊月度关键词机会
+  short_description: 先交 10 个竞品 ASIN，复用手动导出资料，预估补查费用并筛选精准词
+  default_prompt: 使用 $amazon-monthly-keyword-opportunities 调查指定店铺主推款本月的精准增投词和缺失词，交付
+    Excel。
+  icon_small: assets/icon.svg
+  icon_large: assets/icon.svg
+policy:
+  products:
+  - chatgpt
+  - codex
+  - api
+  - atlas
+  allow_implicit_invocation: true

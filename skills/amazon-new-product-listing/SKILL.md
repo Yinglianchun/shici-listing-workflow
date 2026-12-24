@@ -31,6 +31,8 @@ description: 亚马逊新品项目总入口。上新品、新品 Listing 与商�
 
 ## 第二步　建立并确定本轮词库
 
+选满 10 个竞品后先按[竞品名单与手动取数](../amazon-competitor-targeting/SKILL.md#选满十个竞品后交接)输出子 ASIN，提醒用户手动导出 Sif 缺失词和反查关键词，一次列明其他缺少的资料。收到后再继续依赖这些数据的步骤。
+
 按[批量查询前筛选](../amazon-competitor-targeting/SKILL.md#批量查询前筛选)先核图再反查，先筛词再查量。全量留档与付费补查分别对账。
 
 在本轮允许的来源内，按[新品选词与来源对账](references/keyword-to-ads.md)查同款、同色、同功能、同套装的需求，逐条保留原词、问句、数据及去向。复用[竞品筛选与反查](../amazon-competitor-targeting/SKILL.md)，按[新品模板](references/delivery-templates.md)记录精准候选、储备、场景待核、缺失词和选词依据。只复用专项的事实、适用性与去重规则，不启动词海制表。分清主推、其他子体、词海和精准冲排名的职责。

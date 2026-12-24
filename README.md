@@ -11,4 +11,4 @@
 
 [Listing 素材整理 Skill](skills/listing-material-workflow/SKILL.md)负责四表整理，[词海广告创建 Skill](skills/amazon-ads-word-sea/SKILL.md)接手已复核的投放分级表，也统一处理 [SP 批量更新、ASIN 定向制表与上传回执](skills/amazon-ads-word-sea/SKILL.md#原生批量表与回执)。操作见本地工作台使用说明.md。预处理程序只做机械整理，agent不运行本地语义工作流代跑。
 
-[广告搜索词复盘 Skill](skills/amazon-ads-review/SKILL.md)对照本品搜索词、Sif竞品流量与已有词海，判断补词、精准承接或泛词分流；[竞品筛选 Skill](skills/amazon-competitor-targeting/SKILL.md)负责商品定投ASIN筛选及竞品反查选词。[广告投后优化 Skill](skills/amazon-ads-optimization/SKILL.md)负责已开广告的调价、否定、归档与核验。「词海广告整理」按所选范围交付。各任务入口见 [AGENTS.md](AGENTS.md)。
+[广告搜索词复盘 Skill](skills/amazon-ads-review/SKILL.md)对照本品搜索词、Sif竞品流量与已有词海，判断补词、精准承接或泛词分流；[竞品筛选 Skill](skills/amazon-competitor-targeting/SKILL.md)负责商品定投ASIN筛选及竞品反查选词。新选竞品做词研究时，默认先交 10 个子 ASIN，由用户手动从 Sif 导出缺失词和反查关键词。[月度关键词机会](skills/amazon-monthly-keyword-opportunities/SKILL.md)复用已有报告，按适用性筛词并估算补查次数与费用。[广告投后优化 Skill](skills/amazon-ads-optimization/SKILL.md)负责已开广告的调价、否定、归档与核验。「词海广告整理」按所选范围交付。各任务入口见 [AGENTS.md](AGENTS.md)。
